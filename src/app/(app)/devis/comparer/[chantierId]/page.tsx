@@ -21,21 +21,19 @@ export default async function ComparerVariantesPage({
     return (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
   }
 
-  // Ordre de tri : ESSENTIELLE/ECONOMIQUE → OPTIMISEE → COMPLETE → PREMIUM → autres → par prix
+  // Ordre de tri : ESSENTIELLE → OPTIMISEE → PREMIUM → autres → par prix
   function offreRank(objet: string | null): number {
     const o = norm(objet);
-    if (o.includes("ECONOMIQUE") || o.includes("ESSENTIELLE")) return 1;
+    if (o.includes("ESSENTIELLE")) return 1;
     if (o.includes("OPTIMISEE") || o.includes("OPTIMISE")) return 2;
-    if (o.includes("COMPLETE")) return 3;
-    if (o.includes("PREMIUM")) return 4;
-    return 5;
+    if (o.includes("PREMIUM")) return 3;
+    return 4;
   }
 
   function typeLabel(objet: string | null): { label: string; color: string } {
     const o = norm(objet);
-    if (o.includes("ECONOMIQUE") || o.includes("ESSENTIELLE")) return { label: "Essentielle", color: "bg-emerald-100 text-emerald-700" };
+    if (o.includes("ESSENTIELLE")) return { label: "Essentielle", color: "bg-emerald-100 text-emerald-700" };
     if (o.includes("OPTIMISEE") || o.includes("OPTIMISE")) return { label: "Optimisée", color: "bg-blue-100 text-blue-700" };
-    if (o.includes("COMPLETE")) return { label: "Complète", color: "bg-violet-100 text-violet-700" };
     if (o.includes("PREMIUM")) return { label: "Premium ✦", color: "bg-amber-100 text-amber-700" };
     return { label: "—", color: "bg-slate-100 text-slate-500" };
   }

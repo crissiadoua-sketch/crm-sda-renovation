@@ -21,10 +21,10 @@ export default async function ComparerVariantesPage({
     return (s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
   }
 
-  // Ordre de tri : ECONOMIQUE → OPTIMISEE → COMPLETE → PREMIUM → autres → par prix
+  // Ordre de tri : ESSENTIELLE/ECONOMIQUE → OPTIMISEE → COMPLETE → PREMIUM → autres → par prix
   function offreRank(objet: string | null): number {
     const o = norm(objet);
-    if (o.includes("ECONOMIQUE")) return 1;
+    if (o.includes("ECONOMIQUE") || o.includes("ESSENTIELLE")) return 1;
     if (o.includes("OPTIMISEE") || o.includes("OPTIMISE")) return 2;
     if (o.includes("COMPLETE")) return 3;
     if (o.includes("PREMIUM")) return 4;
@@ -49,11 +49,11 @@ export default async function ComparerVariantesPage({
     }),
   ]);
 
-  // Tri par type d'offre puis par prix
+  // Tri par prix croissant (1er prix = moins cher), puis par type d'offre en cas d'égalité
   const variantes = [...variantesRaw].sort((a, b) => {
-    const rankDiff = offreRank(a.objet) - offreRank(b.objet);
-    if (rankDiff !== 0) return rankDiff;
-    return a.totalTTC - b.totalTTC;
+    const priceDiff = (a.totalTTC ?? 0) - (b.totalTTC ?? 0);
+    if (priceDiff !== 0) return priceDiff;
+    return offreRank(a.objet) - offreRank(b.objet);
   });
 
   if (!chantier || variantes.length === 0) notFound();

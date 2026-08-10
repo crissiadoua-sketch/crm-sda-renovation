@@ -512,7 +512,7 @@ export default async function ApercuDevisPage({
                       </p>
                     </div>
                     <div>
-                      <p className="text-xs text-slate-400 mb-1">Signature :</p>
+                      <p className="text-[10px] font-bold text-[#1E2F6E] mb-1 tracking-wide">Lu et approuvé — Bon pour accord</p>
                       <div className="rounded border border-slate-200 bg-white p-2 h-20 flex items-center justify-center">
                         <img
                           src={devis.signature.imageSignature}

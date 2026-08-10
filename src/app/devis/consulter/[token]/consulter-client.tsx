@@ -37,6 +37,7 @@ export default function ConsulterClient({
   );
   const [nom, setNom] = useState(clientPrenom ?? "");
   const [initiales, setInitiales] = useState("");
+  const [luEtApprouve, setLuEtApprouve] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showRefuseConfirm, setShowRefuseConfirm] = useState(false);
@@ -104,6 +105,7 @@ export default function ConsulterClient({
   // ── Actions ─────────────────────────────────────────────────────────────────
   async function handleAccepter() {
     if (!nom.trim()) { setError("Veuillez saisir votre nom et prénom."); return; }
+    if (!luEtApprouve) { setError("Veuillez cocher la case « Lu et approuvé — Bon pour accord »."); return; }
     if (!hasSignature) { setError("Veuillez apposer votre signature électronique ci-dessous."); return; }
     const canvas = canvasRef.current;
     const signatureImage = canvas ? canvas.toDataURL("image/png") : undefined;
@@ -260,13 +262,25 @@ export default function ConsulterClient({
             />
           </div>
 
-          {/* Lu et approuvé + Signature électronique */}
+          {/* Lu et approuvé (case à cocher obligatoire) + Signature */}
           <div>
-            <div className="rounded-lg bg-[#1E2F6E]/5 border border-[#1E2F6E]/20 px-4 py-2.5 mb-3">
-              <p className="text-xs font-bold text-[#1E2F6E] text-center tracking-wide">
+            <label
+              className={`flex items-center gap-3 rounded-xl border-2 px-4 py-3 cursor-pointer transition mb-3 ${
+                luEtApprouve
+                  ? "border-emerald-400 bg-emerald-50"
+                  : "border-[#1E2F6E]/30 bg-[#1E2F6E]/5 hover:border-[#1E2F6E]/50"
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={luEtApprouve}
+                onChange={(e) => setLuEtApprouve(e.target.checked)}
+                className="h-4 w-4 shrink-0 accent-emerald-600"
+              />
+              <span className={`text-sm font-bold tracking-wide ${luEtApprouve ? "text-emerald-700" : "text-[#1E2F6E]"}`}>
                 Lu et approuvé — Bon pour accord
-              </p>
-            </div>
+              </span>
+            </label>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-semibold text-slate-600">
                 Signature électronique <span className="text-red-500">*</span>

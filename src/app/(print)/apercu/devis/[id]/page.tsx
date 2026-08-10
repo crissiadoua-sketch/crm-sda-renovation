@@ -22,12 +22,13 @@ export default async function ApercuDevisPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ sansPrix?: string; synthese?: string; descriptif?: string; noPrint?: string; paraphes?: string }>;
+  searchParams: Promise<{ sansPrix?: string; synthese?: string; descriptif?: string; noPrint?: string; paraphes?: string; locked?: string; clientInitiales?: string }>;
 }) {
   const { id } = await params;
-  const { sansPrix: sansPrixParam, synthese: syntheseParam, descriptif: descriptifParam, noPrint: noPrintParam, paraphes: paraphesParam } = await searchParams;
+  const { sansPrix: sansPrixParam, synthese: syntheseParam, descriptif: descriptifParam, noPrint: noPrintParam, paraphes: paraphesParam, locked: lockedParam, clientInitiales } = await searchParams;
   const sansPrix     = sansPrixParam  === "1";
-  const showParaphes = paraphesParam  === "1";
+  const locked       = lockedParam    === "1";
+  const showParaphes = locked || paraphesParam === "1";
   const synthese  = syntheseParam  === "1";
   const descriptif = descriptifParam === "1";
   const noPrint   = noPrintParam   === "1";
@@ -76,7 +77,7 @@ export default async function ApercuDevisPage({
 
   return (
     <>
-      <PrintToolbar label={`Aperçu PDF — ${devis.numero} · ${devis.statut}${sansPrix ? " · Sans prix" : ""}${synthese ? " · Synthèse" : ""}${descriptif ? " · Descriptif + totaux" : ""}`} noPrint={noPrint} showParaphes={showParaphes} />
+      <PrintToolbar label={`Aperçu PDF — ${devis.numero} · ${devis.statut}${sansPrix ? " · Sans prix" : ""}${synthese ? " · Synthèse" : ""}${descriptif ? " · Descriptif + totaux" : ""}`} noPrint={noPrint} showParaphes={showParaphes} lockedParaphes={locked} />
 
       <div className="mx-auto my-8 w-full max-w-[210mm] bg-white shadow-xl print:my-0 print:shadow-none">
         <PageDeGarde devis={devis} />
@@ -570,7 +571,12 @@ export default async function ApercuDevisPage({
           style={{ position: "fixed", bottom: 0, left: 0, right: 0, borderTop: "1px solid #e2e8f0", backgroundColor: "white", padding: "3px 28mm", fontSize: "8px", color: "#94a3b8" }}
         >
           <span>Initiales SDA : _______________</span>
-          <span>Lu et approuvé — Initiales client : _______________</span>
+          <span>
+            Lu et approuvé — Initiales client :{" "}
+            {clientInitiales
+              ? <strong style={{ color: "#1E2F6E", fontFamily: "serif", fontSize: "9px" }}>{clientInitiales}</strong>
+              : "_______________"}
+          </span>
         </div>
       )}
 

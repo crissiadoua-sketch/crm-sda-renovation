@@ -45,8 +45,9 @@ export default function ConsulterClient({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isDrawing = useRef(false);
 
-  const apercuUrl = `/apercu/devis/${devisId}?descriptif=1`;
-  const apercuSigneUrl = `/apercu/devis/${devisId}`;
+  const initialesParam = initiales ? `&clientInitiales=${encodeURIComponent(initiales)}` : "";
+  const apercuUrl = `/apercu/devis/${devisId}?descriptif=1&paraphes=1&locked=1${initialesParam}`;
+  const apercuSigneUrl = `/apercu/devis/${devisId}?paraphes=1&locked=1${initialesParam}`;
 
   // ── Canvas helpers ──────────────────────────────────────────────────────────
   function getPos(e: MouseEvent | TouchEvent, canvas: HTMLCanvasElement): [number, number] {

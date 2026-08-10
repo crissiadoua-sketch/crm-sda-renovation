@@ -36,6 +36,7 @@ export default function ConsulterClient({
     dejaSigne || statutActuel === "ACCEPTE" ? "accepte" : statutActuel === "REFUSE" ? "refuse" : "initial"
   );
   const [nom, setNom] = useState(clientPrenom ?? "");
+  const [initiales, setInitiales] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showRefuseConfirm, setShowRefuseConfirm] = useState(false);
@@ -243,8 +244,28 @@ export default function ConsulterClient({
             />
           </div>
 
-          {/* Signature électronique */}
+          {/* Initiales */}
           <div>
+            <label className="block text-xs font-semibold text-slate-600 mb-1.5">
+              Initiales (paraphe) <span className="text-slate-400 font-normal">— apposées sur chaque page</span>
+            </label>
+            <input
+              type="text"
+              value={initiales}
+              onChange={(e) => setInitiales(e.target.value.toUpperCase().slice(0, 6))}
+              placeholder="Ex : N.B."
+              maxLength={6}
+              className="w-32 rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono font-semibold text-center focus:border-[#1E2F6E] focus:ring-2 focus:ring-[#1E2F6E]/10 outline-none transition"
+            />
+          </div>
+
+          {/* Lu et approuvé + Signature électronique */}
+          <div>
+            <div className="rounded-lg bg-[#1E2F6E]/5 border border-[#1E2F6E]/20 px-4 py-2.5 mb-3">
+              <p className="text-xs font-bold text-[#1E2F6E] text-center tracking-wide">
+                Lu et approuvé — Bon pour accord
+              </p>
+            </div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-xs font-semibold text-slate-600">
                 Signature électronique <span className="text-red-500">*</span>

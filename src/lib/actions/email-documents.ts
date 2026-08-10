@@ -172,7 +172,7 @@ function boutonCta(href: string, label: string): string {
 
 function salutation(prenom: string | null | undefined, message: string): string {
   return `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Bonjour${prenom ? ` ${prenom}` : ""},</p>
-${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : ""}`;
+${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : ""}`;
 }
 
 function signature(): string {
@@ -410,7 +410,7 @@ export async function envoyerVariantesGroupeesParEmail(
 
   const nb = variantesAvecToken.length;
 
-  const corps = (message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : "")
+  const corps = (message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : "")
     + cardsHtml
     + signature();
 
@@ -567,7 +567,7 @@ export async function envoyerBcParEmail(
   </tr>`;
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de commande.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de commande.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Bon de Commande</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${bc.numero}</p>
@@ -620,7 +620,7 @@ export async function envoyerBcBetonParEmail(
   if (!bcb) return { ok: false, error: "Bon de commande béton introuvable." };
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de commande béton.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de commande béton.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Bon de Commande Béton</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${bcb.numero}</p>
@@ -684,7 +684,7 @@ export async function envoyerContratSTParEmail(
     : null;
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre contrat de sous-traitance à signer électroniquement.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre contrat de sous-traitance à signer électroniquement.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Contrat de sous-traitance</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${contrat.numero}</p>
@@ -747,7 +747,7 @@ export async function envoyerOrdreMissionParEmail(
     : (om.sousTraitant?.nom ?? "—");
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous l'ordre de mission.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous l'ordre de mission.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Ordre de mission</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${om.numero}</p>
@@ -802,7 +802,7 @@ export async function envoyerEtatReservesParEmail(
   const statutLabel: Record<string, string> = { EN_COURS: "En cours", SIGNE: "Signé", LEVE: "Réserves levées" };
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous l'état des réserves.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous l'état des réserves.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">État des réserves</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${etat.numero}</p>
@@ -858,7 +858,7 @@ export async function envoyerMemoireTechniqueParEmail(
   };
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre mémoire technique.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre mémoire technique.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Mémoire technique</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${mt.reference}</p>
@@ -911,7 +911,7 @@ export async function envoyerPpspsParEmail(
   }
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre Plan Particulier de Sécurité et de Protection de la Santé.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre Plan Particulier de Sécurité et de Protection de la Santé.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">PPSPS</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${ppsps.titre}</p>
@@ -965,7 +965,7 @@ export async function envoyerDoeParEmail(
   }
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre Dossier des Ouvrages Exécutés.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre Dossier des Ouvrages Exécutés.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">DOE — Dossier des Ouvrages Exécutés</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${doe.titre}</p>
@@ -1013,7 +1013,7 @@ export async function envoyerFicheTechniqueParEmail(
   };
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous la fiche technique produit.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous la fiche technique produit.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Fiche technique — ${categorieLabel[fiche.categorie] ?? fiche.categorie}</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${fiche.designation}</p>
@@ -1066,7 +1066,7 @@ export async function envoyerBrpParEmail(
   const nomChantier = brp.nomChantier ?? brp.chantier?.nom ?? null;
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de réservation de pompe à béton.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de réservation de pompe à béton.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Bon de réservation pompe</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${brp.numero}</p>
@@ -1130,7 +1130,7 @@ export async function envoyerBcfParEmail(
     .join("");
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de commande fournitures.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre bon de commande fournitures.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">BC Fournitures — ${typeLabel[bcf.type] ?? bcf.type}</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${bcf.numero}</p>
@@ -1179,7 +1179,7 @@ export async function envoyerAgrementProduitParEmail(
   if (!fiche) return { ok: false, error: "Fiche d'agrément produit introuvable." };
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous la fiche d'agrément produit.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous la fiche d'agrément produit.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Fiche d'agrément produit</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${fiche.numero}</p>
@@ -1231,7 +1231,7 @@ export async function envoyerPreDimParEmail(
   const materiauLabel: Record<string, string>    = { BETON: "Béton", ACIER: "Acier", BOIS: "Bois" };
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre note de pré-dimensionnement structurel.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre note de pré-dimensionnement structurel.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Pré-dimensionnement structurel</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${pdim.numero}</p>
@@ -1312,7 +1312,7 @@ export async function envoyerPlanningGanttParEmail(
   </tr>`;
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous le planning prévisionnel du chantier.</p>`}
+    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous le planning prévisionnel du chantier.</p>`}
     ${boiteDoc(`
       <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Planning Gantt</p>
       <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${chantier.nom}</p>
@@ -1382,7 +1382,7 @@ export async function envoyerPvReceptionParEmail(
 
   const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
     ${message
-      ? `<p style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message.replace(/\n/g, "<br>")}</p>`
+      ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>`
       : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous le procès-verbal de réception de travaux. Nous vous invitons à le lire attentivement puis à <strong>apposer votre signature électronique</strong> pour le valider.</p>`
     }
     ${boiteDoc(`

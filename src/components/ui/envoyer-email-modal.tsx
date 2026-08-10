@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { Mail, X, Send, CheckCircle, AlertCircle, Maximize2, Minimize2, ChevronDown } from "lucide-react";
+import { RichTextEditor } from "@/components/ui/rich-text-editor";
 
 type EmailAction = (prev: unknown, formData: FormData) => Promise<{ ok: boolean; error?: string }>;
 
@@ -40,6 +41,7 @@ export function EnvoyerEmailModal({
   const [showCcBcc, setShowCcBcc] = useState(false);
   const [state, formAction, isPending] = useActionState(action, null);
   const [selectedVue, setSelectedVue] = useState(defaultVue ?? vueOptions?.[0]?.value ?? "client");
+  const [messageHtml, setMessageHtml] = useState(defaultMessage);
 
   function handleClose() {
     setOpen(false);
@@ -248,13 +250,12 @@ export function EnvoyerEmailModal({
                     Message personnalisé{" "}
                     <span className="font-normal text-slate-400">(optionnel)</span>
                   </label>
-                  <textarea
-                    key={defaultMessage}
-                    name="message"
-                    rows={defaultMessage ? (fullscreen ? 14 : 8) : (fullscreen ? 6 : 3)}
-                    defaultValue={defaultMessage}
+                  <input type="hidden" name="message" value={messageHtml} />
+                  <RichTextEditor
+                    value={messageHtml}
+                    onChange={setMessageHtml}
+                    rows={fullscreen ? 10 : 5}
                     placeholder="Ajoutez un message personnalisé qui apparaîtra dans l'email…"
-                    className={`${inputCls} resize-y`}
                   />
                 </div>
 

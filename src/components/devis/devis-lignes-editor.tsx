@@ -415,6 +415,8 @@ export function DevisLignesEditor({
   const [savePopoverRow, setSavePopoverRow] = useState<LigneRow | null>(null);
   const [selectedRowKey, setSelectedRowKey] = useState<string | null>(null);
   const [clausesOpen, setClausesOpen] = useState<Set<string>>(new Set());
+  const [globalTVA, setGlobalTVA] = useState("");
+  const [globalRemise, setGlobalRemise] = useState("");
   const [showDS, setShowDS] = useState(() => {
     try { return localStorage.getItem("devis-showDS") === "1"; } catch { return false; }
   });
@@ -717,8 +719,46 @@ export function DevisLignesEditor({
                     DS €
                   </button>
                 </th>
-                <th className="w-24 whitespace-nowrap px-3 py-2">Remise %</th>
-                <th className="w-24 whitespace-nowrap px-3 py-2">TVA %</th>
+                <th className="w-24 whitespace-nowrap px-3 py-2">
+                  <div className="flex flex-col gap-0.5">
+                    <span>Remise %</span>
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="number" step="0.1" min="0" max="100"
+                        value={globalRemise}
+                        onChange={(e) => setGlobalRemise(e.target.value)}
+                        placeholder="0"
+                        className="w-12 rounded border border-slate-300 px-1 py-0.5 text-xs text-slate-700 focus:outline-none focus:border-brand-blue"
+                      />
+                      <button
+                        type="button"
+                        title="Appliquer à toutes les lignes"
+                        onClick={() => { if (globalRemise !== "") setRows((cur) => cur.map((r) => isPricedLine(r.type) ? { ...r, remise: globalRemise } : r)); }}
+                        className="rounded bg-brand-blue/10 px-1.5 py-0.5 text-[10px] font-medium text-brand-blue hover:bg-brand-blue/20 transition"
+                      >→ tous</button>
+                    </div>
+                  </div>
+                </th>
+                <th className="w-24 whitespace-nowrap px-3 py-2">
+                  <div className="flex flex-col gap-0.5">
+                    <span>TVA %</span>
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="number" step="0.1" min="0" max="100"
+                        value={globalTVA}
+                        onChange={(e) => setGlobalTVA(e.target.value)}
+                        placeholder="20"
+                        className="w-12 rounded border border-slate-300 px-1 py-0.5 text-xs text-slate-700 focus:outline-none focus:border-brand-blue"
+                      />
+                      <button
+                        type="button"
+                        title="Appliquer à toutes les lignes"
+                        onClick={() => { if (globalTVA !== "") setRows((cur) => cur.map((r) => isPricedLine(r.type) ? { ...r, tauxTVA: globalTVA } : r)); }}
+                        className="rounded bg-brand-blue/10 px-1.5 py-0.5 text-[10px] font-medium text-brand-blue hover:bg-brand-blue/20 transition"
+                      >→ tous</button>
+                    </div>
+                  </div>
+                </th>
                 <th className="w-32 px-3 py-2 text-right">Prix de vente HT</th>
                 <th className="w-28 px-3 py-2"></th>
               </tr>

@@ -47,7 +47,7 @@ export function RichTextEditor({
   rows?: number;
   placeholder?: string;
   className?: string;
-  styleBase?: { fontFamily?: string; fontSize?: number; color?: string; bulletStyle?: string; numberStyle?: string; textAlign?: "left" | "center" | "right" };
+  styleBase?: { fontFamily?: string; fontSize?: number; color?: string; bulletStyle?: string; numberStyle?: string; textAlign?: "left" | "center" | "right"; bold?: boolean; italic?: boolean; strikethrough?: boolean };
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const lastValue = useRef<string | null>(null);
@@ -302,6 +302,9 @@ export function RichTextEditor({
           fontSize: styleBase?.fontSize ? `${styleBase.fontSize}px` : undefined,
           color: styleBase?.color || undefined,
           textAlign: styleBase?.textAlign || undefined,
+          fontWeight: styleBase?.bold ? "bold" : undefined,
+          fontStyle: styleBase?.italic ? "italic" : undefined,
+          textDecoration: styleBase?.strikethrough ? "line-through" : undefined,
           ...(styleBase?.bulletStyle ? { "--list-bullet-style": styleBase.bulletStyle } : {}),
           ...(styleBase?.numberStyle ? { "--list-number-style": styleBase.numberStyle } : {}),
         } as React.CSSProperties}

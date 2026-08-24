@@ -155,7 +155,7 @@ const typeLabels: Record<LigneType, string> = {
 
 const isPricedLine = (t: LigneType) => t === "LIGNE" || t === "PRESTATION_COMPLEMENTAIRE";
 
-interface DocStyle { fontFamily?: string; fontSize?: number; color?: string; bulletStyle?: string; numberStyle?: string; textAlign?: "left" | "center" | "right" }
+interface DocStyle { fontFamily?: string; fontSize?: number; color?: string; bulletStyle?: string; numberStyle?: string; textAlign?: "left" | "center" | "right"; bold?: boolean; italic?: boolean; strikethrough?: boolean }
 type DocStyles = Partial<Record<LigneType, DocStyle>>;
 
 function parseStyleTexte(json: string): DocStyle {
@@ -421,7 +421,7 @@ export function DevisLignesEditor({
 
   const [docStyles, setDocStyles] = useState<DocStyles>(() => {
     const result: DocStyles = {};
-    for (const type of ["CHAPITRE", "SOUS_CHAPITRE", "LIGNE", "CLAUSE_RESERVE"] as LigneType[]) {
+    for (const type of ["CHAPITRE", "SOUS_CHAPITRE", "LIGNE", "CLAUSE_RESERVE", "PRESTATION_COMPLEMENTAIRE"] as LigneType[]) {
       const first = lignes.find((l) => l.type === type);
       if (first) result[type] = parseStyleTexte(first.styleTexte ?? "{}");
     }
@@ -437,6 +437,9 @@ export function DevisLignesEditor({
       fontFamily: "font-family",
       fontSize: "font-size",
       textAlign: "text-align",
+      bold: "font-weight",
+      italic: "font-style",
+      strikethrough: "text-decoration",
     };
     setRows((cur) =>
       cur.map((r) => {
@@ -653,6 +656,14 @@ export function DevisLignesEditor({
                     <option value="">Numéros…</option>
                     {NUMBERING_STYLES.map((n) => <option key={n.value} value={n.value}>{n.label}</option>)}
                   </select>
+                  <div className="flex items-center gap-0.5">
+                    <button type="button" title="Gras" onClick={() => applyDocStyle(type, { bold: s.bold ? undefined : true })}
+                      className={`flex h-5 w-5 items-center justify-center rounded text-xs font-bold transition ${s.bold ? "bg-brand-blue/20 text-brand-blue" : "text-slate-400 hover:bg-slate-200 hover:text-slate-600"}`}>B</button>
+                    <button type="button" title="Italique" onClick={() => applyDocStyle(type, { italic: s.italic ? undefined : true })}
+                      className={`flex h-5 w-5 items-center justify-center rounded text-xs italic transition ${s.italic ? "bg-brand-blue/20 text-brand-blue" : "text-slate-400 hover:bg-slate-200 hover:text-slate-600"}`}>I</button>
+                    <button type="button" title="Barré" onClick={() => applyDocStyle(type, { strikethrough: s.strikethrough ? undefined : true })}
+                      className={`flex h-5 w-5 items-center justify-center rounded text-xs line-through transition ${s.strikethrough ? "bg-brand-blue/20 text-brand-blue" : "text-slate-400 hover:bg-slate-200 hover:text-slate-600"}`}>S</button>
+                  </div>
                   <div className="flex items-center gap-0.5">
                     {(["left", "center", "right"] as const).map((align) => {
                       const Icon = align === "left" ? AlignLeft : align === "center" ? AlignCenter : AlignRight;

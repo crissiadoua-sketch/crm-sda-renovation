@@ -367,7 +367,10 @@ function SaveToBpuPopover({
             <X className="h-5 w-5" />
           </button>
         </div>
-        <p className="mb-1 text-sm font-medium text-slate-700">{row.designation || "—"}</p>
+        <div
+          className="mb-1 text-sm font-medium text-slate-700 prose prose-sm max-w-none max-h-48 overflow-y-auto"
+          dangerouslySetInnerHTML={{ __html: row.designation || "—" }}
+        />
         <p className="mb-4 text-sm text-slate-500">
           {row.unite || "u"} · {formatEuros(pu)} HT
         </p>

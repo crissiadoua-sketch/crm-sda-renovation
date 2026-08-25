@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { RichTextEditor, FONT_FAMILIES, FONT_SIZES, PRESET_COLORS, BULLET_STYLES, NUMBERING_STYLES } from "@/components/ui/rich-text-editor";
+import { RichText } from "@/components/ui/rich-text";
 import { formatEuros } from "@/lib/format";
 import { CORPS_ETAT_CODES, CORPS_ETAT_LABELS, type CorpsEtatCode } from "@/lib/corps-etat";
 import { saveOuvrageFromDevis } from "@/lib/actions/ouvrages";
@@ -368,9 +369,18 @@ function SaveToBpuPopover({
           </button>
         </div>
         <div
-          className="mb-1 text-sm font-medium text-slate-700 prose prose-sm max-w-none max-h-48 overflow-y-auto"
-          dangerouslySetInnerHTML={{ __html: row.designation || "—" }}
-        />
+          className="mb-1 max-h-48 overflow-y-auto rounded border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-slate-700"
+          style={{
+            fontFamily: parseStyleTexte(row.styleTexte).fontFamily || undefined,
+            fontSize: parseStyleTexte(row.styleTexte).fontSize ? `${parseStyleTexte(row.styleTexte).fontSize}px` : undefined,
+            color: parseStyleTexte(row.styleTexte).color || undefined,
+            textAlign: parseStyleTexte(row.styleTexte).textAlign || undefined,
+            fontWeight: parseStyleTexte(row.styleTexte).bold ? "bold" : undefined,
+            fontStyle: parseStyleTexte(row.styleTexte).italic ? "italic" : undefined,
+          }}
+        >
+          <RichText html={row.designation || "—"} />
+        </div>
         <p className="mb-4 text-sm text-slate-500">
           {row.unite || "u"} · {formatEuros(pu)} HT
         </p>

@@ -79,7 +79,7 @@ export function PageDeGarde({ devis }: { devis: {
           </div>
 
           {/* Zone photo */}
-          <div className="relative mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-[#1E2F6E]/5 to-[#29ABE2]/10 h-[18rem] print:h-[80mm] flex items-center justify-center border border-[#1E2F6E]/10">
+          <div className="relative mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-[#1E2F6E]/5 to-[#29ABE2]/10 flex-1 min-h-[14rem] flex items-center justify-center border border-[#1E2F6E]/10">
             {devis.photoProjetUrl ? (
               <img src={urlFichier(devis.photoProjetUrl)} alt="Photo du projet" className="absolute inset-0 h-full w-full object-cover" style={photoStyle} />
             ) : (
@@ -166,8 +166,8 @@ export function PageDeGarde({ devis }: { devis: {
             </div>
           </div>
 
-          {/* Zone photo */}
-          <div className="relative mb-6 rounded-xl overflow-hidden bg-gradient-to-br from-[#1E2F6E]/5 via-[#29ABE2]/5 to-slate-50 h-[18rem] print:h-[80mm] flex items-center justify-center border border-[#1E2F6E]/10">
+          {/* Zone photo — flex-1 pour occuper tout l'espace disponible */}
+          <div className="relative rounded-xl overflow-hidden bg-gradient-to-br from-[#1E2F6E]/5 via-[#29ABE2]/5 to-slate-50 flex-1 min-h-[18rem] flex items-center justify-center border border-[#1E2F6E]/10">
             {devis.photoProjetUrl ? (
               <img src={urlFichier(devis.photoProjetUrl)} alt="Photo du projet" className="absolute inset-0 h-full w-full object-cover" style={photoStyle} />
             ) : (
@@ -179,8 +179,8 @@ export function PageDeGarde({ devis }: { devis: {
             )}
           </div>
 
-          {/* Titre */}
-          <div className="mb-6 text-center">
+          {/* Titre — en bas, après la grande photo */}
+          <div className="mt-8 mb-4 text-center">
             <p className="text-[10px] font-bold uppercase tracking-widest text-[#F7941E] mb-1">Devis de travaux</p>
             <h1 className="text-3xl font-black text-[#1E2F6E] uppercase tracking-tight">Rénovation</h1>
             <div className="w-12 h-1 bg-[#F7941E] mx-auto mt-2 rounded-full" />
@@ -192,7 +192,7 @@ export function PageDeGarde({ devis }: { devis: {
 
           {/* Parties */}
           {hasIntervenants && (
-            <div className="mb-6 rounded-xl border border-slate-200 overflow-hidden">
+            <div className="mb-4 rounded-xl border border-slate-200 overflow-hidden">
               <div className="bg-[#F7941E] px-4 py-2">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-white">Parties prenantes</p>
               </div>
@@ -208,7 +208,7 @@ export function PageDeGarde({ devis }: { devis: {
             </div>
           )}
 
-          <div className="mt-auto">
+          <div>
             {bord.length > 0 && <BordereauDiffusion rows={bord} />}
             <div className="border-t border-slate-100 pt-3 mt-4 text-center">
               <p className="text-[9px] text-slate-400">{COMPANY_LEGAL}</p>
@@ -241,7 +241,7 @@ export function PageDeGarde({ devis }: { devis: {
           </div>
 
           {/* Zone photo agrandie, plein format */}
-          <div className="relative rounded-xl overflow-hidden bg-white/10 h-[18rem] print:h-[80mm] flex items-center justify-center mb-6 border border-white/20">
+          <div className="relative rounded-xl overflow-hidden bg-white/10 flex-1 min-h-[14rem] flex items-center justify-center mb-6 border border-white/20">
             {devis.photoProjetUrl ? (
               <img src={urlFichier(devis.photoProjetUrl)} alt="Photo du projet" className="absolute inset-0 h-full w-full object-cover" style={photoStyle} />
             ) : (
@@ -331,7 +331,7 @@ export function PageDeGarde({ devis }: { devis: {
         </div>
 
         {/* Zone photo */}
-        <div className="relative mb-8 rounded-xl overflow-hidden bg-gradient-to-br from-[#1E2F6E]/5 to-[#29ABE2]/10 h-[18rem] print:h-[80mm] flex items-center justify-center border border-[#1E2F6E]/10">
+        <div className="relative mb-8 rounded-xl overflow-hidden bg-gradient-to-br from-[#1E2F6E]/5 to-[#29ABE2]/10 flex-1 min-h-[16rem] flex items-center justify-center border border-[#1E2F6E]/10">
           {devis.photoProjetUrl ? (
             <img src={urlFichier(devis.photoProjetUrl)} alt="Photo du projet" className="absolute inset-0 h-full w-full object-cover" style={photoStyle} />
           ) : (

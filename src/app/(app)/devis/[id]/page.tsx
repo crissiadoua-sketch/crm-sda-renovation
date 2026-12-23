@@ -359,7 +359,7 @@ export default async function DevisDetailPage({
         <DevisCouverture devis={devis} />
       </div>
 
-      <div>
+      <div className="crm-no-3d-hover">
         <h3 className="mb-3 font-semibold text-brand-navy">Métré</h3>
         <DevisLignesEditor
           lignes={devis.lignes}

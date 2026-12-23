@@ -380,7 +380,7 @@ export function AppShell({
     <div className="flex min-h-screen">
 
       {/* Sidebar — desktop */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col bg-[linear-gradient(165deg,#193a60_0%,#142c4c_42%,#111d3e_100%)] print:hidden">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col bg-gradient-to-b from-brand-blue to-brand-navy print:hidden">
         <div className="flex items-center px-6 py-6">
           <Link href="/">
             <Logo variant="light" size="md" />
@@ -398,7 +398,7 @@ export function AppShell({
             className="absolute inset-0 bg-black/40"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-[linear-gradient(165deg,#193a60_0%,#142c4c_42%,#111d3e_100%)]">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-gradient-to-b from-brand-blue to-brand-navy">
             <div className="flex items-center justify-between px-6 py-6">
               <Link href="/">
                 <Logo variant="light" size="md" />
@@ -443,7 +443,7 @@ export function AppShell({
         {banner}
         <main
           id="main-content"
-          className={`min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-[radial-gradient(ellipse_at_top_right,_rgba(41,171,226,0.07),_transparent_34%),linear-gradient(145deg,#f8fafc_0%,#f1f5f9_100%)]"}`}
+          className={`min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
           style={bgBlobUrl ? {
             backgroundImage: `url("${bgBlobUrl}")`,
             backgroundSize: "cover",

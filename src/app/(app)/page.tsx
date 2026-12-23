@@ -151,7 +151,7 @@ export default async function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       {/* Hero */}
-      <div className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(115deg,#183a61_0%,#1e2f6e_58%,#2866a0_100%)] p-6 text-white shadow-[0_20px_50px_-25px_rgba(30,47,110,0.65)] sm:p-8">
+      <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-brand-blue to-brand-blue-dark p-6 text-white shadow-[0_20px_50px_-25px_rgba(30,47,110,0.65)] sm:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 -z-10 h-72 w-72 rounded-full border border-white/10 bg-white/[0.03] shadow-[0_0_0_32px_rgba(255,255,255,0.025),0_0_0_64px_rgba(255,255,255,0.02)]" />
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -223,7 +223,7 @@ export default async function DashboardPage() {
 
       {/* ── ALERTES URGENTES ── */}
       {(facturesEnRetard.length > 0 || devisExpirantBientot.length > 0 || retenuesALiberer.length > 0 || (bcConfirmesNonRecus as number) > 0 || (tachesEnRetard as number) > 0) && (
-        <div id="alertes-urgentes" className="scroll-mt-24 rounded-2xl border border-red-200/80 bg-[linear-gradient(135deg,#fff7f7,#fff)] p-5 shadow-sm sm:p-6">
+        <div id="alertes-urgentes" className="scroll-mt-24 rounded-2xl border border-red-200/80 bg-red-50 p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-red-500" />
             <h3 className="font-semibold text-red-800">Alertes urgentes</h3>

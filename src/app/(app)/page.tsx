@@ -149,7 +149,7 @@ export default async function DashboardPage() {
   };
 
   return (
-    <div className="crm-stagger-enter flex flex-col gap-6">
+    <div className="flex flex-col gap-6">
       {/* Hero */}
       <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-brand-blue to-brand-blue-dark p-6 text-white shadow-[0_20px_50px_-25px_rgba(30,47,110,0.65)] sm:p-8">
         <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 -z-10 h-72 w-72 rounded-full border border-white/10 bg-white/[0.03] shadow-[0_0_0_32px_rgba(255,255,255,0.025),0_0_0_64px_rgba(255,255,255,0.02)]" />
@@ -189,7 +189,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* KPIs principaux */}
-      <div className="crm-stagger-enter grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
@@ -320,7 +320,7 @@ export default async function DashboardPage() {
             <Zap className="h-4 w-4 text-brand-orange" />
             <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Actions rapides</h3>
           </div>
-          <div className="crm-stagger-enter grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {[
               { label: "Nouveau devis", href: "/devis/nouveau", icon: FileText, color: "bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100" },
               { label: "Nouvelle facture", href: "/factures/nouveau", icon: ReceiptEuro, color: "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100" },

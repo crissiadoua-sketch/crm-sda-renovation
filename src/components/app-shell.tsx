@@ -442,8 +442,9 @@ export function AppShell({
         </header>
         {banner}
         <main
+          key={pathname}
           id="main-content"
-          className={`min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
+          className={`crm-page-enter min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
           style={bgBlobUrl ? {
             backgroundImage: `url("${bgBlobUrl}")`,
             backgroundSize: "cover",

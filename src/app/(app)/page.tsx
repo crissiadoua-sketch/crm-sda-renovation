@@ -17,6 +17,7 @@ import {
   Zap,
   Users,
   Package,
+  ArrowUpRight,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getUser } from "@/lib/dal";
@@ -150,21 +151,39 @@ export default async function DashboardPage() {
   return (
     <div className="flex flex-col gap-6">
       {/* Hero */}
-      <div className="rounded-2xl bg-gradient-to-r from-brand-blue to-brand-blue-dark p-6 text-white shadow-sm">
+      <div className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(115deg,#183a61_0%,#1e2f6e_58%,#2866a0_100%)] p-6 text-white shadow-[0_20px_50px_-25px_rgba(30,47,110,0.65)] sm:p-8">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 -z-10 h-72 w-72 rounded-full border border-white/10 bg-white/[0.03] shadow-[0_0_0_32px_rgba(255,255,255,0.025),0_0_0_64px_rgba(255,255,255,0.02)]" />
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold">
-              Bonjour, {user.name.replace(/^(M\.?|Mr|Mme|Mlle|Monsieur|Madame)\s+/i, "").split(" ")[0]} 👋
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-200">Votre espace de pilotage</p>
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Bonjour, {user.name.replace(/^(M\.?|Mr|Mme|Mlle|Monsieur|Madame)\s+/i, "").split(" ")[0]} <span aria-hidden="true">👋</span>
             </h2>
-            <p className="mt-1 text-sm text-white/80">
-              Tableau de bord SDA Rénovation · {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+            <p className="mt-2 text-sm capitalize text-white/70">
+              {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
             </p>
           </div>
-          {nbAlertes > 0 && (
-            <div className="flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm font-semibold">
-              <AlertTriangle className="h-4 w-4 text-yellow-300" />
-              {nbAlertes} alerte{nbAlertes > 1 ? "s" : ""} à traiter
-            </div>
+          <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-0">
+            {!isComptable && (
+              <Link href="/devis/nouveau" className="group inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-brand-orange-dark hover:shadow-xl">
+                Nouveau devis <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            )}
+            {nbAlertes > 0 && (
+              <a href="#alertes-urgentes" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15">
+                <AlertTriangle className="h-4 w-4 text-amber-300" />
+                {nbAlertes} alerte{nbAlertes > 1 ? "s" : ""}
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="mt-7 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs text-white/70">
+          <span className="rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5">SDA Rénovation</span>
+          <span className="rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5">Suivi en temps réel</span>
+          {!isComptable && (
+            <Link href="/planning" className="group inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 transition hover:bg-white/15 hover:text-white">
+              Accéder au planning <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           )}
         </div>
       </div>
@@ -177,16 +196,26 @@ export default async function DashboardPage() {
             <Link
               key={kpi.label}
               href={kpi.href}
-              className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-blue/40 hover:shadow-md"
+              className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_3px_14px_-8px_rgba(15,23,42,0.2)] transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/40 hover:shadow-[0_16px_30px_-18px_rgba(15,23,42,0.32)] focus-visible:-translate-y-1"
             >
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-slate-500">{kpi.label}</span>
-                <Icon className={`h-5 w-5 ${kpi.color}`} />
+                <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 transition-colors group-hover:bg-sky-50`}>
+                  <Icon className={`h-5 w-5 ${kpi.color}`} />
+                </span>
               </div>
-              <span className="text-2xl font-bold text-brand-navy">{kpi.value}</span>
-              {kpi.sub && (
-                <span className={`text-xs font-medium ${kpi.sub.startsWith("+") ? "text-green-600" : "text-red-500"}`}>{kpi.sub}</span>
-              )}
+              <div className="flex items-end justify-between gap-2">
+                <span className="text-2xl font-bold tracking-tight text-brand-navy">{kpi.value}</span>
+                <ArrowUpRight className="mb-1 h-4 w-4 text-slate-300 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-blue" />
+              </div>
+              <div className="flex min-h-4 items-center justify-between">
+                <span className={`text-xs font-medium ${kpi.sub ? (kpi.sub.startsWith("+") ? "text-emerald-600" : "text-red-500") : "text-slate-400"}`}>
+                  {kpi.sub ?? "Voir le détail"}
+                </span>
+                <span aria-hidden="true" className="h-1 w-10 overflow-hidden rounded-full bg-slate-100">
+                  <span className="block h-full w-1/2 rounded-full bg-gradient-to-r from-brand-blue to-brand-orange transition-all group-hover:w-full" />
+                </span>
+              </div>
             </Link>
           );
         })}
@@ -194,7 +223,7 @@ export default async function DashboardPage() {
 
       {/* ── ALERTES URGENTES ── */}
       {(facturesEnRetard.length > 0 || devisExpirantBientot.length > 0 || retenuesALiberer.length > 0 || (bcConfirmesNonRecus as number) > 0 || (tachesEnRetard as number) > 0) && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-5 shadow-sm">
+        <div id="alertes-urgentes" className="scroll-mt-24 rounded-2xl border border-red-200/80 bg-[linear-gradient(135deg,#fff7f7,#fff)] p-5 shadow-sm sm:p-6">
           <div className="mb-4 flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-red-500" />
             <h3 className="font-semibold text-red-800">Alertes urgentes</h3>
@@ -293,19 +322,23 @@ export default async function DashboardPage() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {[
-              { label: "Nouveau devis", href: "/devis/nouveau", color: "bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100" },
-              { label: "Nouvelle facture", href: "/factures/nouveau", color: "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100" },
-              { label: "Nouveau chantier", href: "/chantiers/nouveau", color: "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100" },
-              { label: "Nouveau BC", href: "/bons-commande", color: "bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100" },
-              { label: "Nouvelle tâche", href: "/taches/nouveau", color: "bg-green-50 border-green-200 text-green-700 hover:bg-green-100" },
-              { label: "Nouveau client", href: "/clients/nouveau", color: "bg-pink-50 border-pink-200 text-pink-700 hover:bg-pink-100" },
+              { label: "Nouveau devis", href: "/devis/nouveau", icon: FileText, color: "bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100" },
+              { label: "Nouvelle facture", href: "/factures/nouveau", icon: ReceiptEuro, color: "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100" },
+              { label: "Nouveau chantier", href: "/chantiers/nouveau", icon: Building2, color: "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100" },
+              { label: "Nouveau BC", href: "/bons-commande", icon: ShoppingCart, color: "bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100" },
+              { label: "Nouvelle tâche", href: "/taches/nouveau", icon: ClipboardCheck, color: "bg-green-50 border-green-200 text-green-700 hover:bg-green-100" },
+              { label: "Nouveau client", href: "/clients/nouveau", icon: Users, color: "bg-pink-50 border-pink-200 text-pink-700 hover:bg-pink-100" },
             ].map((action) => (
               <Link
                 key={action.label}
                 href={action.href}
-                className={`flex items-center justify-center rounded-xl border px-3 py-3 text-center text-sm font-semibold transition ${action.color}`}
+                className={`group flex min-h-24 flex-col items-start justify-between rounded-2xl border p-3 text-left text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${action.color}`}
               >
-                {action.label}
+                <span className="flex w-full items-center justify-between">
+                  <action.icon className="h-5 w-5 opacity-75 transition-transform group-hover:scale-110" />
+                  <ArrowUpRight className="h-4 w-4 opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </span>
+                <span>{action.label}</span>
               </Link>
             ))}
           </div>

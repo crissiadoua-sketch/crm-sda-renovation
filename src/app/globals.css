@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f6fb;
-  --foreground: #1e2f6e;
+  --background: #f5f7fb;
+  --foreground: #17243b;
 
   /* Charte graphique SDA Rénovation */
   --color-brand-orange: #f7941e;
@@ -27,7 +27,36 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-feature-settings: "ss01" on;
+}
+
+::selection {
+  color: #fff;
+  background: #1b3f94;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(41 171 226 / 65%);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    transition-duration: 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Restaure les puces/numéros dans le contenu texte enrichi (RichTextEditor /

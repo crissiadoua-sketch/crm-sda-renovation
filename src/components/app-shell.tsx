@@ -197,14 +197,15 @@ function SidebarNav({
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
                       active
-                        ? "bg-white/10 text-white"
-                        : "text-white/70 hover:bg-white/5 hover:text-white"
+                        ? "bg-white/12 text-white shadow-sm ring-1 ring-white/10"
+                        : "text-white/65 hover:translate-x-0.5 hover:bg-white/[0.07] hover:text-white"
                     }`}
                   >
                     <Icon
-                      className={`h-4.5 w-4.5 shrink-0 ${active ? "text-brand-orange" : ""}`}
+                      className={`h-[18px] w-[18px] shrink-0 transition-colors ${active ? "text-brand-orange" : "text-white/50 group-hover:text-white/90"}`}
                     />
                     <span className="truncate flex-1">{item.label}</span>
                     {showUnread && (
@@ -236,12 +237,19 @@ function UserFooter({ user }: { user: CurrentUser }) {
   const roleLabel = ROLE_LABELS[user.role] ?? user.role;
   return (
     <div className="border-t border-white/10 p-4">
-      <p className="truncate px-3 text-sm font-medium text-white">{user.name}</p>
-      <p className="truncate px-3 text-xs text-white/50">{roleLabel}</p>
+      <div className="mb-3 flex items-center gap-3 rounded-xl bg-white/[0.06] p-3">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-blue to-brand-orange text-sm font-bold text-white shadow-inner">
+          {user.name.trim().charAt(0).toUpperCase()}
+        </div>
+        <div className="min-w-0">
+          <p className="truncate text-sm font-semibold text-white">{user.name}</p>
+          <p className="truncate text-xs text-white/50">{roleLabel}</p>
+        </div>
+      </div>
       <form action={logout}>
         <button
           type="submit"
-          className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/5 hover:text-white"
+          className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-white/60 transition hover:bg-red-400/10 hover:text-red-200"
         >
           <LogOut className="h-4 w-4" />
           Déconnexion
@@ -372,7 +380,7 @@ export function AppShell({
     <div className="flex min-h-screen">
 
       {/* Sidebar — desktop */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col bg-gradient-to-b from-brand-blue to-brand-navy print:hidden">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col bg-[linear-gradient(165deg,#193a60_0%,#142c4c_42%,#111d3e_100%)] print:hidden">
         <div className="flex items-center px-6 py-6">
           <Link href="/">
             <Logo variant="light" size="md" />
@@ -390,7 +398,7 @@ export function AppShell({
             className="absolute inset-0 bg-black/40"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-gradient-to-b from-brand-blue to-brand-navy">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-[linear-gradient(165deg,#193a60_0%,#142c4c_42%,#111d3e_100%)]">
             <div className="flex items-center justify-between px-6 py-6">
               <Link href="/">
                 <Logo variant="light" size="md" />
@@ -418,10 +426,11 @@ export function AppShell({
 
       {/* Contenu principal */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-72 print:pl-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6 print:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200/80 bg-white/90 px-4 shadow-[0_1px_8px_rgb(15_23_42/3%)] backdrop-blur-xl sm:px-6 print:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
+            aria-label="Ouvrir le menu de navigation"
             className="text-slate-500 hover:text-brand-navy lg:hidden"
           >
             <Menu className="h-6 w-6" />
@@ -434,7 +443,7 @@ export function AppShell({
         {banner}
         <main
           id="main-content"
-          className={`min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
+          className={`min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-[radial-gradient(ellipse_at_top_right,_rgba(41,171,226,0.07),_transparent_34%),linear-gradient(145deg,#f8fafc_0%,#f1f5f9_100%)]"}`}
           style={bgBlobUrl ? {
             backgroundImage: `url("${bgBlobUrl}")`,
             backgroundSize: "cover",

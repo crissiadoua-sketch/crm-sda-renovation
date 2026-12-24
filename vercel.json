@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npx prisma generate && next build",
+  "buildCommand": "npx prisma generate && next build && npx tsx scripts/remove-pre-dimensionnement-data.ts",
   "installCommand": "npm install",
   "framework": "nextjs",
   "regions": ["cdg1"]

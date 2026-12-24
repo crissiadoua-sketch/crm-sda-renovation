@@ -21,7 +21,6 @@ const TYPE_LABELS: Record<string, string> = {
   "brp":               "Réservation pompe",
   "bcf":               "BC Fournitures",
   "agrement-produit":  "Agrément produit",
-  "pre-dim":           "Pré-dimensionnement",
   "planning-gantt":    "Planning Gantt",
   "pv-reception":      "PV de réception",
 };

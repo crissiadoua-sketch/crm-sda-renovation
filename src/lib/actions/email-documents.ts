@@ -1204,62 +1204,6 @@ export async function envoyerAgrementProduitParEmail(
 }
 
 // ---------------------------------------------------------------------------
-// Pré-dimensionnement
-// ---------------------------------------------------------------------------
-export async function envoyerPreDimParEmail(
-  id: string,
-  _prev: unknown,
-  formData: FormData,
-): Promise<{ ok: boolean; error?: string }> {
-  const to      = (formData.get("to") as string)?.trim();
-  const message = (formData.get("message") as string) ?? "";
-  const customSubject = (formData.get("subject") as string)?.trim() || undefined;
-  const cc  = (formData.get("cc")  as string)?.trim() || undefined;
-  const bcc = (formData.get("bcc") as string)?.trim() || undefined;
-
-  if (!to) return { ok: false, error: "Adresse email destinataire manquante." };
-
-  const pdim = await prisma.preDimensionnement.findUnique({
-    where: { id },
-    include: { chantier: { select: { nom: true, reference: true } } },
-  });
-  const signataire = await getSignataire();
-
-  if (!pdim) return { ok: false, error: "Pré-dimensionnement introuvable." };
-
-  const typeElementLabel: Record<string, string> = { POUTRE: "Poutre", DALLE: "Dalle", POTEAU: "Poteau", DALLAGE: "Dallage" };
-  const materiauLabel: Record<string, string>    = { BETON: "Béton", ACIER: "Acier", BOIS: "Bois" };
-
-  const corps = `<p style="margin:0 0 16px;font-size:15px;color:#1e293b">Madame, Monsieur,</p>
-    ${message ? `<div style="margin:0 0 20px;font-size:14px;color:#334155;line-height:1.6">${message}</div>` : `<p style="margin:0 0 20px;font-size:14px;color:#334155">Veuillez trouver ci-dessous notre note de pré-dimensionnement structurel.</p>`}
-    ${boiteDoc(`
-      <p style="margin:0 0 6px;font-size:11px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.5px">Pré-dimensionnement structurel</p>
-      <p style="margin:0 0 14px;font-size:24px;font-weight:bold;color:#1E2F6E">${pdim.numero}</p>
-      ${pdim.titre ? `<p style="margin:0 0 4px;font-size:13px;color:#475569">${pdim.titre}</p>` : ""}
-      <p style="margin:0 0 4px;font-size:13px;color:#475569">Élément : <strong>${typeElementLabel[pdim.typeElement] ?? pdim.typeElement}</strong></p>
-      <p style="margin:0 0 4px;font-size:13px;color:#475569">Matériau : <strong>${materiauLabel[pdim.materiau] ?? pdim.materiau}</strong></p>
-      ${pdim.chantier ? `<p style="margin:0 0 4px;font-size:13px;color:#475569">Chantier : <strong>${pdim.chantier.reference} — ${pdim.chantier.nom}</strong></p>` : ""}
-      ${pdim.resultatLabel ? `<p style="margin:8px 0 0;font-size:15px;font-weight:bold;color:#1E2F6E">Résultat : ${pdim.resultatLabel}</p>` : ""}
-    `)}
-    <div style="background:#fefce8;border:1px solid #fde68a;border-radius:6px;padding:12px 16px;margin:16px 0;font-size:12px;color:#92400e">
-      Note indicative de pré-dimensionnement — À contre-vérifier par un ingénieur structure indépendant avant tout usage réglementaire.
-    </div>
-    <p style="margin:0;font-size:13px;color:#64748b">Pour toute question, contactez-nous à <a href="mailto:contact@sda-renovation.com" style="color:#6366f1">contact@sda-renovation.com</a>.</p>
-    ${signature()}`;
-
-  return sendAndLog({
-    from: fromAddress(signataire),
-      replyTo: signataire?.email,
-    to,
-    subject: customSubject || `Pré-dimensionnement ${pdim.numero} — SDA Rénovation`,
-    html: emailLayout(`Pré-dimensionnement N° ${pdim.numero}`, corps, signataire),
-    text: `Madame, Monsieur,\n\n${message ? message + "\n\n" : ""}Pré-dimensionnement ${pdim.numero}\n${pdim.titre ? `${pdim.titre}\n` : ""}Élément : ${typeElementLabel[pdim.typeElement] ?? pdim.typeElement} — Matériau : ${materiauLabel[pdim.materiau] ?? pdim.materiau}\n${pdim.chantier ? `Chantier : ${pdim.chantier.reference} — ${pdim.chantier.nom}\n` : ""}${pdim.resultatLabel ? `Résultat : ${pdim.resultatLabel}\n` : ""}\nCordialement,\nSDA Rénovation`,
-    cc,
-    bcc,
-  }, { type: "pre-dim", documentId: id, documentRef: String(pdim.chantier?.reference ?? id), sentBy: signataire?.name ?? "" });
-}
-
-// ---------------------------------------------------------------------------
 // Planning Gantt (par chantier)
 // ---------------------------------------------------------------------------
 export async function envoyerPlanningGanttParEmail(

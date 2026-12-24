@@ -43,7 +43,6 @@ import {
   MessageSquare,
   FileCheck,
   GanttChart,
-  Ruler,
   Landmark,
   CalendarClock,
   TrendingUp,
@@ -136,7 +135,6 @@ export const navGroups: NavGroup[] = [
       { href: "/etude-prix/cout-materiaux",     label: "Coût matériaux rendus chantier", icon: TrendingDown },
       { href: "/etude-prix/approvisionement",   label: "Approvisionnement chantier", icon: PackageCheck },
       { href: "/etude-prix/agrement-produits",  label: "Fiches d'agrément produit", icon: ShieldCheck },
-      { href: "/etude-prix/pre-dimensionnement", label: "Pré-dimensionnement structurel", icon: Ruler },
     ],
   },
   {

@@ -279,6 +279,7 @@ export function AppShell({
   wallpapers?: string | null;
 }) {
   const pathname = usePathname();
+  const isDevisPage = pathname?.startsWith("/devis") ?? false;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [wallpapersJson, setWallpapersJson] = useState<string>(wallpapersProp ?? "{}");
   const [panelOpen, setPanelOpen] = useState(false);
@@ -444,7 +445,7 @@ export function AppShell({
         <main
           key={pathname}
           id="main-content"
-          className={`crm-page-enter min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
+          className={`${isDevisPage ? "crm-no-motion" : "crm-page-enter"} min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
           style={bgBlobUrl ? {
             backgroundImage: `url("${bgBlobUrl}")`,
             backgroundSize: "cover",

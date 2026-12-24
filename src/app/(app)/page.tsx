@@ -14,7 +14,6 @@ import {
   AlertTriangle,
   TrendingUp,
   Clock,
-  Zap,
   Users,
   Package,
   ArrowUpRight,
@@ -137,10 +136,10 @@ export default async function DashboardPage() {
   const nbAlertes = facturesEnRetard.length + devisExpirantBientot.length + retenuesALiberer.length;
 
   const kpis = [
-    { label: "Chantiers en cours", value: chantiersEnCours.toString(), href: "/chantiers?statut=EN_COURS", icon: Building2, color: "text-brand-blue" },
-    { label: "Devis en attente", value: devisEnAttente.toString(), href: "/devis?statut=ENVOYE", icon: FileText, color: "text-violet-600" },
-    { label: "À encaisser", value: formatEuros(totalImpaye), href: "/factures?statut=ENVOYEE", icon: ReceiptEuro, color: "text-brand-orange" },
-    { label: "Encaissé ce mois", value: formatEuros(encaisseMois), href: "/finances", icon: Wallet, color: "text-green-600", sub: evolutionMensuelle !== null ? `${evolutionMensuelle >= 0 ? "+" : ""}${evolutionMensuelle.toFixed(0)}% vs mois préc.` : undefined },
+    { label: "Chantiers en cours", value: chantiersEnCours.toString(), href: "/chantiers?statut=EN_COURS", icon: Building2 },
+    { label: "Devis en attente", value: devisEnAttente.toString(), href: "/devis?statut=ENVOYE", icon: FileText },
+    { label: "À encaisser", value: formatEuros(totalImpaye), href: "/factures?statut=ENVOYEE", icon: ReceiptEuro },
+    { label: "Encaissé ce mois", value: formatEuros(encaisseMois), href: "/finances", icon: Wallet, sub: evolutionMensuelle !== null ? `${evolutionMensuelle >= 0 ? "+" : ""}${evolutionMensuelle.toFixed(0)}% vs mois préc.` : undefined },
   ];
 
   const clientDisplayName = (c: { nom: string; prenom?: string | null; raisonSociale?: string | null } | null) => {
@@ -150,43 +149,32 @@ export default async function DashboardPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Hero */}
-      <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-r from-brand-blue to-brand-blue-dark p-6 text-white shadow-[0_20px_50px_-25px_rgba(30,47,110,0.65)] sm:p-8">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 -z-10 h-72 w-72 rounded-full border border-white/10 bg-white/[0.03] shadow-[0_0_0_32px_rgba(255,255,255,0.025),0_0_0_64px_rgba(255,255,255,0.02)]" />
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-200">Votre espace de pilotage</p>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              Bonjour, {user.name.replace(/^(M\.?|Mr|Mme|Mlle|Monsieur|Madame)\s+/i, "").split(" ")[0]} <span aria-hidden="true">👋</span>
-            </h2>
-            <p className="mt-2 text-sm capitalize text-white/70">
-              {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
-            </p>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-0">
-            {!isComptable && (
-              <Link href="/devis/nouveau" className="group inline-flex items-center gap-2 rounded-xl bg-brand-orange px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:bg-brand-orange-dark hover:shadow-xl">
-                Nouveau devis <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            )}
-            {nbAlertes > 0 && (
-              <a href="#alertes-urgentes" className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15">
-                <AlertTriangle className="h-4 w-4 text-amber-300" />
-                {nbAlertes} alerte{nbAlertes > 1 ? "s" : ""}
-              </a>
-            )}
-          </div>
+      <header className="flex flex-col gap-4 rounded-xl border border-slate-200 border-l-4 border-l-brand-orange bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div>
+          <h2 className="text-xl font-semibold text-brand-navy sm:text-2xl">Activité de SDA Rénovation</h2>
+          <p className="mt-1 text-sm capitalize text-slate-500">
+            {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+          </p>
         </div>
-        <div className="mt-7 flex flex-wrap gap-2 border-t border-white/10 pt-4 text-xs text-white/70">
-          <span className="rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5">SDA Rénovation</span>
-          <span className="rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5">Suivi en temps réel</span>
+        <div className="flex flex-wrap items-center gap-2">
           {!isComptable && (
-            <Link href="/planning" className="group inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 transition hover:bg-white/15 hover:text-white">
-              Accéder au planning <ArrowUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <Link href="/devis/nouveau" className="inline-flex items-center gap-2 rounded-lg bg-brand-navy px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-blue-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+              Nouveau devis <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          )}
+          {nbAlertes > 0 && (
+            <a href="#alertes-urgentes" className="inline-flex items-center gap-2 rounded-lg border border-red-200 px-3.5 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+              <AlertTriangle className="h-4 w-4" />
+              {nbAlertes} alerte{nbAlertes > 1 ? "s" : ""}
+            </a>
+          )}
+          {!isComptable && (
+            <Link href="/planning" className="inline-flex items-center gap-1 rounded-lg px-3 py-2.5 text-sm font-medium text-brand-navy transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2">
+              Planning <ArrowUpRight className="h-4 w-4" />
             </Link>
           )}
         </div>
-      </div>
+      </header>
 
       {/* KPIs principaux */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -196,25 +184,19 @@ export default async function DashboardPage() {
             <Link
               key={kpi.label}
               href={kpi.href}
-              className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_3px_14px_-8px_rgba(15,23,42,0.2)] transition-all duration-200 hover:-translate-y-1 hover:border-brand-blue/40 hover:shadow-[0_16px_30px_-18px_rgba(15,23,42,0.32)] focus-visible:-translate-y-1"
+              className="group flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-brand-blue/50 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">{kpi.label}</span>
-                <span className={`flex h-10 w-10 items-center justify-center rounded-xl bg-slate-50 transition-colors group-hover:bg-sky-50`}>
-                  <Icon className={`h-5 w-5 ${kpi.color}`} />
-                </span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-sm font-medium text-slate-600">{kpi.label}</span>
+                <Icon className="h-5 w-5 shrink-0 text-brand-blue" aria-hidden="true" />
               </div>
-              <div className="flex items-end justify-between gap-2">
-                <span className="text-2xl font-bold tracking-tight text-brand-navy">{kpi.value}</span>
-                <ArrowUpRight className="mb-1 h-4 w-4 text-slate-300 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-blue" />
-              </div>
-              <div className="flex min-h-4 items-center justify-between">
-                <span className={`text-xs font-medium ${kpi.sub ? (kpi.sub.startsWith("+") ? "text-emerald-600" : "text-red-500") : "text-slate-400"}`}>
-                  {kpi.sub ?? "Voir le détail"}
-                </span>
-                <span aria-hidden="true" className="h-1 w-10 overflow-hidden rounded-full bg-slate-100">
-                  <span className="block h-full w-1/2 rounded-full bg-gradient-to-r from-brand-blue to-brand-orange transition-all group-hover:w-full" />
-                </span>
+              <div className="flex min-h-8 items-end justify-between gap-2">
+                <span className="text-2xl font-semibold tabular-nums text-brand-navy">{kpi.value}</span>
+                {kpi.sub && (
+                  <span className={`text-xs font-medium tabular-nums ${kpi.sub.startsWith("+") ? "text-emerald-700" : "text-red-700"}`}>
+                    {kpi.sub}
+                  </span>
+                )}
               </div>
             </Link>
           );
@@ -223,27 +205,27 @@ export default async function DashboardPage() {
 
       {/* ── ALERTES URGENTES ── */}
       {(facturesEnRetard.length > 0 || devisExpirantBientot.length > 0 || retenuesALiberer.length > 0 || (bcConfirmesNonRecus as number) > 0 || (tachesEnRetard as number) > 0) && (
-        <div id="alertes-urgentes" className="scroll-mt-24 rounded-2xl border border-red-200/80 bg-red-50 p-5 shadow-sm sm:p-6">
+        <div id="alertes-urgentes" className="scroll-mt-24 rounded-xl border border-red-200 bg-red-50/70 p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-red-500" />
-            <h3 className="font-semibold text-red-800">Alertes urgentes</h3>
+            <AlertTriangle className="h-5 w-5 text-red-700" />
+            <h3 className="font-semibold text-red-900">Alertes urgentes</h3>
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
 
             {/* Factures EN_RETARD */}
             {facturesEnRetard.length > 0 && (
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-red-600">
+                <p className="mb-2 text-sm font-medium text-red-800">
                   {facturesEnRetard.length} facture{facturesEnRetard.length > 1 ? "s" : ""} en retard de paiement
                 </p>
                 <div className="flex flex-col gap-1">
                   {facturesEnRetard.map((f) => (
                     <Link key={f.id} href={`/factures/${f.id}`}
-                      className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm hover:bg-red-50 border border-red-100">
-                      <span className="font-medium text-slate-700">{f.numero} · {clientDisplayName(f.client as Parameters<typeof clientDisplayName>[0])}</span>
-                      <div className="flex items-center gap-3">
-                        <span className="font-bold text-red-600">{formatEuros(f.totalTTC - f.montantPaye)}</span>
-                        {f.dateEcheance && <span className="text-xs text-slate-400">éch. {formatDateShort(f.dateEcheance)}</span>}
+                      className="flex items-center justify-between gap-3 rounded-lg border border-red-100 bg-white px-3 py-2.5 text-sm transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+                      <span className="min-w-0 truncate font-medium text-slate-700">{f.numero} · {clientDisplayName(f.client as Parameters<typeof clientDisplayName>[0])}</span>
+                      <div className="flex shrink-0 items-center gap-3">
+                        <span className="font-semibold tabular-nums text-red-700">{formatEuros(f.totalTTC - f.montantPaye)}</span>
+                        {f.dateEcheance && <span className="text-xs text-slate-500">éch. {formatDateShort(f.dateEcheance)}</span>}
                       </div>
                     </Link>
                   ))}
@@ -254,17 +236,17 @@ export default async function DashboardPage() {
             {/* Devis expirant dans 7 jours */}
             {devisExpirantBientot.length > 0 && (
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-amber-600">
+                <p className="mb-2 text-sm font-medium text-amber-800">
                   {devisExpirantBientot.length} devis expire{devisExpirantBientot.length > 1 ? "nt" : ""} dans moins de 7 jours
                 </p>
                 <div className="flex flex-col gap-1">
                   {devisExpirantBientot.map((d) => (
                     <Link key={d.id} href={`/devis/${d.id}`}
-                      className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm hover:bg-amber-50 border border-amber-100">
-                      <span className="font-medium text-slate-700">{d.numero} · {clientDisplayName(d.client as Parameters<typeof clientDisplayName>[0])}</span>
-                      <div className="flex items-center gap-3">
-                        <span className="font-semibold text-slate-700">{formatEuros(d.totalTTC)}</span>
-                        {d.dateValidite && <span className="text-xs font-semibold text-amber-600">exp. {formatDateShort(d.dateValidite)}</span>}
+                      className="flex items-center justify-between gap-3 rounded-lg border border-amber-100 bg-white px-3 py-2.5 text-sm transition-colors hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+                      <span className="min-w-0 truncate font-medium text-slate-700">{d.numero} · {clientDisplayName(d.client as Parameters<typeof clientDisplayName>[0])}</span>
+                      <div className="flex shrink-0 items-center gap-3">
+                        <span className="font-medium tabular-nums text-slate-700">{formatEuros(d.totalTTC)}</span>
+                        {d.dateValidite && <span className="text-xs font-medium text-amber-800">exp. {formatDateShort(d.dateValidite)}</span>}
                       </div>
                     </Link>
                   ))}
@@ -275,17 +257,17 @@ export default async function DashboardPage() {
             {/* Retenues à libérer */}
             {retenuesALiberer.length > 0 && (
               <div>
-                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-blue-600">
+                <p className="mb-2 text-sm font-medium text-brand-blue-dark">
                   Retenues de garantie ST à libérer ({retenuesALiberer.length})
                 </p>
                 <div className="flex flex-col gap-1">
                   {retenuesALiberer.map((r) => (
                     <Link key={r.id} href={`/contrats-sous-traitance/${r.id}`}
-                      className="flex items-center justify-between rounded-lg bg-white px-3 py-2 text-sm hover:bg-blue-50 border border-blue-100">
-                      <span className="font-medium text-slate-700">
+                      className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+                      <span className="min-w-0 truncate font-medium text-slate-700">
                         {r.numero} · {r.sousTraitant?.nom ?? "—"}{r.chantier ? ` — ${r.chantier.nom}` : ""}
                       </span>
-                      <span className="font-bold text-blue-700">{formatEuros(r.retenueGarantie ?? 0)} retenue</span>
+                      <span className="shrink-0 font-medium tabular-nums text-brand-navy">{formatEuros(r.retenueGarantie ?? 0)} retenue</span>
                     </Link>
                   ))}
                 </div>
@@ -295,8 +277,8 @@ export default async function DashboardPage() {
             {/* BC non reçus */}
             {(bcConfirmesNonRecus as number) > 0 && (
               <Link href="/bons-commande?statut=CONFIRME"
-                className="flex items-center gap-3 rounded-lg bg-white px-3 py-2 text-sm border border-amber-100 hover:bg-amber-50">
-                <Package className="h-4 w-4 text-amber-500" />
+                className="flex items-center gap-3 rounded-lg border border-amber-100 bg-white px-3 py-2.5 text-sm transition-colors hover:bg-amber-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+                <Package className="h-4 w-4 shrink-0 text-amber-700" />
                 <span className="font-medium text-slate-700">{bcConfirmesNonRecus} BC confirmé{(bcConfirmesNonRecus as number) > 1 ? "s" : ""} en attente de réception depuis &gt;14 jours</span>
               </Link>
             )}
@@ -304,8 +286,8 @@ export default async function DashboardPage() {
             {/* Tâches en retard */}
             {(tachesEnRetard as number) > 0 && (
               <Link href="/taches"
-                className="flex items-center gap-3 rounded-lg bg-white px-3 py-2 text-sm border border-red-100 hover:bg-red-50">
-                <Clock className="h-4 w-4 text-red-400" />
+                className="flex items-center gap-3 rounded-lg border border-red-100 bg-white px-3 py-2.5 text-sm transition-colors hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+                <Clock className="h-4 w-4 shrink-0 text-red-700" />
                 <span className="font-medium text-slate-700">{tachesEnRetard} tâche{(tachesEnRetard as number) > 1 ? "s" : ""} en retard</span>
               </Link>
             )}
@@ -315,167 +297,155 @@ export default async function DashboardPage() {
 
       {/* ── ACTIONS RAPIDES ── */}
       {!isComptable && (
-        <div>
-          <div className="mb-3 flex items-center gap-2">
-            <Zap className="h-4 w-4 text-brand-orange" />
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Actions rapides</h3>
-          </div>
+        <section>
+          <h3 className="mb-3 text-sm font-semibold text-slate-700">Actions rapides</h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {[
-              { label: "Nouveau devis", href: "/devis/nouveau", icon: FileText, color: "bg-violet-50 border-violet-200 text-violet-700 hover:bg-violet-100" },
-              { label: "Nouvelle facture", href: "/factures/nouveau", icon: ReceiptEuro, color: "bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-100" },
-              { label: "Nouveau chantier", href: "/chantiers/nouveau", icon: Building2, color: "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100" },
-              { label: "Nouveau BC", href: "/bons-commande", icon: ShoppingCart, color: "bg-orange-50 border-orange-200 text-orange-700 hover:bg-orange-100" },
-              { label: "Nouvelle tâche", href: "/taches/nouveau", icon: ClipboardCheck, color: "bg-green-50 border-green-200 text-green-700 hover:bg-green-100" },
-              { label: "Nouveau client", href: "/clients/nouveau", icon: Users, color: "bg-pink-50 border-pink-200 text-pink-700 hover:bg-pink-100" },
+              { label: "Nouveau devis", href: "/devis/nouveau", icon: FileText },
+              { label: "Nouvelle facture", href: "/factures/nouveau", icon: ReceiptEuro },
+              { label: "Nouveau chantier", href: "/chantiers/nouveau", icon: Building2 },
+              { label: "Nouveau BC", href: "/bons-commande", icon: ShoppingCart },
+              { label: "Nouvelle tâche", href: "/taches/nouveau", icon: ClipboardCheck },
+              { label: "Nouveau client", href: "/clients/nouveau", icon: Users },
             ].map((action) => (
               <Link
                 key={action.label}
                 href={action.href}
-                className={`group flex min-h-24 flex-col items-start justify-between rounded-2xl border p-3 text-left text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md ${action.color}`}
+                className="group flex min-h-24 flex-col items-start justify-between rounded-xl border border-slate-200 bg-white p-4 text-left text-sm font-medium text-slate-700 transition-colors hover:border-brand-blue/50 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
               >
                 <span className="flex w-full items-center justify-between">
-                  <action.icon className="h-5 w-5 opacity-75 transition-transform group-hover:scale-110" />
-                  <ArrowUpRight className="h-4 w-4 opacity-40 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                  <action.icon className="h-5 w-5 text-brand-blue" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 text-slate-400 transition-colors group-hover:text-brand-navy" aria-hidden="true" />
                 </span>
                 <span>{action.label}</span>
               </Link>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       {/* ── Exploitation & Chantiers ── */}
       {!isComptable && (
-        <div>
-          <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-400">
+        <section>
+          <h3 className="mb-3 text-sm font-semibold text-slate-700">
             Exploitation &amp; Chantiers
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <Link href="/exploitation/fiches-intervention"
-              className="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+              className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/50 hover:bg-slate-50">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg" style={{ backgroundColor: "#29ABE220" }}>
-                  <ClipboardCheck className="h-5 w-5" style={{ color: "#29ABE2" }} />
-                </div>
-                <span className="text-2xl font-black text-slate-800">{ficheInterventionEnCours}</span>
+                <ClipboardCheck className="h-5 w-5 text-brand-blue" aria-hidden="true" />
+                <span className="text-2xl font-semibold tabular-nums text-brand-navy">{ficheInterventionEnCours}</span>
               </div>
-              <p className="text-sm font-medium text-slate-600">Interventions en cours</p>
+              <p className="text-sm text-slate-600">Interventions en cours</p>
             </Link>
 
             <Link href="/exploitation/non-conformites"
-              className="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+              className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/50 hover:bg-slate-50">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg"
-                  style={{ backgroundColor: ncCritiques > 0 ? "#F7941E20" : "#64748b20" }}>
-                  <ShieldAlert className="h-5 w-5" style={{ color: ncCritiques > 0 ? "#F7941E" : "#64748b" }} />
-                </div>
-                <span className="text-2xl font-black text-slate-800">{ncOuvertes}</span>
+                <ShieldAlert className={`h-5 w-5 ${ncCritiques > 0 ? "text-red-700" : "text-brand-blue"}`} aria-hidden="true" />
+                <span className="text-2xl font-semibold tabular-nums text-brand-navy">{ncOuvertes}</span>
               </div>
-              <p className="text-sm font-medium text-slate-600">NC ouvertes</p>
-              {ncCritiques > 0 && <p className="mt-1 text-xs font-semibold text-red-500">{ncCritiques} critique(s)</p>}
+              <p className="text-sm text-slate-600">NC ouvertes</p>
+              {ncCritiques > 0 && <p className="mt-1 text-xs font-medium text-red-700">{ncCritiques} critique(s)</p>}
             </Link>
 
             <Link href="/exploitation/bons-travaux"
-              className="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+              className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/50 hover:bg-slate-50">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg" style={{ backgroundColor: "#1E2F6E20" }}>
-                  <ClipboardCheck className="h-5 w-5" style={{ color: "#1E2F6E" }} />
-                </div>
-                <span className="text-2xl font-black text-slate-800">{bonsTravauxEnCours}</span>
+                <ClipboardCheck className="h-5 w-5 text-brand-blue" aria-hidden="true" />
+                <span className="text-2xl font-semibold tabular-nums text-brand-navy">{bonsTravauxEnCours}</span>
               </div>
-              <p className="text-sm font-medium text-slate-600">Travaux en cours</p>
+              <p className="text-sm text-slate-600">Travaux en cours</p>
             </Link>
 
             <Link href="/exploitation/demandes-appro"
-              className="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+              className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/50 hover:bg-slate-50">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
-                  <ShoppingCart className="h-5 w-5 text-slate-500" />
-                </div>
-                <span className="text-2xl font-black text-slate-800">{demandesApproEnAttente}</span>
+                <ShoppingCart className="h-5 w-5 text-brand-blue" aria-hidden="true" />
+                <span className="text-2xl font-semibold tabular-nums text-brand-navy">{demandesApproEnAttente}</span>
               </div>
-              <p className="text-sm font-medium text-slate-600">Appros en attente</p>
+              <p className="text-sm text-slate-600">Appros en attente</p>
             </Link>
 
             <Link href="/etude-prix/debourses-secs"
-              className="block rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+              className="block rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/50 hover:bg-slate-50">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-100">
-                  <Calculator className="h-5 w-5 text-slate-500" />
-                </div>
-                <span className="text-2xl font-black text-slate-800">{etudesDS}</span>
+                <Calculator className="h-5 w-5 text-brand-blue" aria-hidden="true" />
+                <span className="text-2xl font-semibold tabular-nums text-brand-navy">{etudesDS}</span>
               </div>
-              <p className="text-sm font-medium text-slate-600">Études déboursés</p>
+              <p className="text-sm text-slate-600">Études déboursés</p>
             </Link>
           </div>
-        </div>
+        </section>
       )}
 
       {/* ── Prochains rendez-vous ── */}
       {!isComptable && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="mb-4 flex items-center justify-between">
+        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="mb-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <CalendarClock className="h-5 w-5 text-brand-blue" />
+              <CalendarClock className="h-5 w-5 text-brand-blue" aria-hidden="true" />
               <h3 className="font-semibold text-brand-navy">Prochains rendez-vous</h3>
             </div>
-            <Link href="/planning" className="text-xs font-medium text-brand-blue hover:underline">Planning complet →</Link>
+            <Link href="/planning" className="shrink-0 rounded-md px-2 py-1 text-xs font-medium text-brand-navy transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+              Planning complet
+            </Link>
           </div>
           {prochainsEvenements.length === 0 ? (
-            <p className="text-sm text-slate-500">Aucun événement à venir.</p>
+            <p className="text-sm text-slate-500">Aucun événement à venir</p>
           ) : (
             <ul className="divide-y divide-slate-100">
               {prochainsEvenements.map((evt) => (
-                <li key={evt.id} className="flex items-center justify-between py-2.5 text-sm">
-                  <div>
-                    <p className="font-medium text-slate-700">{evt.titre}</p>
+                <li key={evt.id} className="flex items-center justify-between gap-3 py-3 text-sm">
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-slate-700">{evt.titre}</p>
                     {evt.chantier && (
-                      <Link href={`/chantiers/${evt.chantier.id}`} className="text-xs text-brand-blue hover:underline">
+                      <Link href={`/chantiers/${evt.chantier.id}`} className="text-xs text-brand-blue-dark hover:underline">
                         {evt.chantier.reference} — {evt.chantier.nom}
                       </Link>
                     )}
                   </div>
-                  <span className="shrink-0 rounded-full bg-brand-blue/10 px-3 py-1 text-xs font-medium text-brand-blue-dark">
+                  <time className="shrink-0 rounded-md bg-slate-100 px-2 py-1 text-xs font-medium tabular-nums text-slate-700">
                     {formatDate(evt.dateDebut)}
-                  </span>
+                  </time>
                 </li>
               ))}
             </ul>
           )}
-        </div>
+        </section>
       )}
 
       {/* ── Performance mensuelle ── */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Link href="/factures?statut=EN_RETARD"
-          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-blue/30 transition">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100">
-            <TrendingUp className="h-5 w-5 text-red-500" />
+          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-red-200 hover:bg-red-50/40">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-50">
+            <TrendingUp className="h-5 w-5 text-red-700" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs text-slate-400">Factures EN RETARD</p>
-            <p className="text-lg font-bold text-red-600">{facturesEnRetard.length}</p>
+            <p className="text-xs text-slate-600">Factures en retard</p>
+            <p className="text-lg font-semibold tabular-nums text-red-700">{facturesEnRetard.length}</p>
           </div>
         </Link>
         <Link href="/rh"
-          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-blue/30 transition">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-blue/10">
-            <Users className="h-5 w-5 text-brand-blue" />
+          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/40 hover:bg-slate-50">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100">
+            <Users className="h-5 w-5 text-brand-blue" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs text-slate-400">Ressources humaines</p>
-            <p className="text-sm font-semibold text-brand-navy">Gérer l&apos;équipe →</p>
+            <p className="text-xs text-slate-600">Ressources humaines</p>
+            <p className="text-sm font-medium text-brand-navy">Gérer l&apos;équipe</p>
           </div>
         </Link>
         <Link href="/comptabilite/rapprochement"
-          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm hover:border-brand-blue/30 transition">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100">
-            <Wallet className="h-5 w-5 text-green-600" />
+          className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-colors hover:border-brand-blue/40 hover:bg-slate-50">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100">
+            <Wallet className="h-5 w-5 text-brand-blue" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs text-slate-400">Rapprochement bancaire</p>
-            <p className="text-sm font-semibold text-brand-navy">Vérifier les comptes →</p>
+            <p className="text-xs text-slate-600">Rapprochement bancaire</p>
+            <p className="text-sm font-medium text-brand-navy">Vérifier les comptes</p>
           </div>
         </Link>
       </div>

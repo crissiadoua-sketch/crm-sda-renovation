@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   LineChart,
   Line,
@@ -26,15 +27,13 @@ import {
 
 // ─── Couleurs SDA ───────────────────────────────────────────────────────────
 const C_ORANGE = "#F7941E";
-const C_ORANGE_DARK = "#E6471D";
 const C_BLUE = "#29ABE2";
 const C_BLUE_DARK = "#1B3F94";
 const C_NAVY = "#1E2F6E";
 const C_GREEN = "#10b981";
-const C_RED = "#ef4444";
 const C_SLATE = "#94a3b8";
 
-const PALETTE = [C_BLUE_DARK, C_BLUE, C_ORANGE, C_ORANGE_DARK, C_GREEN, "#8b5cf6", "#f59e0b", C_SLATE];
+const PALETTE = [C_NAVY, C_BLUE, C_ORANGE, C_BLUE_DARK, "#6b82c1", "#83cfe9", "#f6b44d", C_SLATE];
 
 // ─── Tooltip générique ───────────────────────────────────────────────────────
 function ChartTooltip({ active, payload, label, format = "euros" }: {
@@ -51,7 +50,7 @@ function ChartTooltip({ active, payload, label, format = "euros" }: {
       ? `${v.toFixed(1)} %`
       : v.toString();
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg text-sm">
+    <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm shadow-md">
       {label && <p className="mb-1 font-semibold text-brand-navy">{label}</p>}
       {payload.map((p) => (
         <p key={p.name} style={{ color: p.color }}>
@@ -66,46 +65,103 @@ function ChartTooltip({ active, payload, label, format = "euros" }: {
 export type CaMensuelData = { mois: string; facture: number; encaisse: number; devis: number };
 
 export function CaMensuelChart({ data }: { data: CaMensuelData[] }) {
+  const [period, setPeriod] = useState<3 | 6 | 12>(12);
+  const [visible, setVisible] = useState({ devis: true, facture: true, encaisse: true });
+  const series = [
+    { key: "devis", label: "Devis émis", color: C_SLATE },
+    { key: "facture", label: "Facturé", color: C_BLUE },
+    { key: "encaisse", label: "Encaissé", color: C_GREEN },
+  ] as const;
+  const periods = [
+    { months: 3, label: "3 mois" },
+    { months: 6, label: "6 mois" },
+    { months: 12, label: "Année" },
+  ] as const;
+
   return (
-    <ResponsiveContainer width="100%" height={280}>
-      <LineChart data={data} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
-        <XAxis dataKey="mois" tick={{ fontSize: 11, fill: "#64748b" }} />
-        <YAxis
-          tick={{ fontSize: 11, fill: "#64748b" }}
-          tickFormatter={(v) => `${(v / 1000).toFixed(0)}k€`}
-        />
-        <Tooltip content={<ChartTooltip format="euros" />} />
-        <Legend wrapperStyle={{ fontSize: "12px" }} />
-        <Line
-          type="monotone"
-          dataKey="devis"
-          name="Devis émis"
-          stroke={C_SLATE}
-          strokeWidth={2}
-          strokeDasharray="4 2"
-          dot={false}
-        />
-        <Line
-          type="monotone"
-          dataKey="facture"
-          name="Facturé"
-          stroke={C_BLUE}
-          strokeWidth={2.5}
-          dot={{ r: 3, fill: C_BLUE }}
-          activeDot={{ r: 5 }}
-        />
-        <Line
-          type="monotone"
-          dataKey="encaisse"
-          name="Encaissé"
-          stroke={C_GREEN}
-          strokeWidth={2.5}
-          dot={{ r: 3, fill: C_GREEN }}
-          activeDot={{ r: 5 }}
-        />
-      </LineChart>
-    </ResponsiveContainer>
+    <div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1" role="group" aria-label="Période affichée">
+          {periods.map(({ months, label }) => (
+            <button
+              key={months}
+              type="button"
+              aria-pressed={period === months}
+              onClick={() => setPeriod(months)}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                period === months
+                  ? "bg-brand-navy text-white"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-brand-navy"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Séries visibles">
+          {series.map(({ key, label, color }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={visible[key]}
+              onClick={() => setVisible((current) => ({ ...current, [key]: !current[key] }))}
+              className={`inline-flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors ${
+                visible[key]
+                  ? "bg-slate-100 text-slate-700"
+                  : "text-slate-400 hover:bg-slate-50"
+              }`}
+            >
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ResponsiveContainer width="100%" height={280}>
+        <LineChart data={data.slice(-period)} margin={{ top: 5, right: 20, left: 10, bottom: 5 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="#e8edf4" />
+          <XAxis dataKey="mois" tick={{ fontSize: 11, fill: "#64748b" }} />
+          <YAxis
+            tick={{ fontSize: 11, fill: "#64748b" }}
+            tickFormatter={(v) => `${(v / 1000).toFixed(0)}k€`}
+          />
+          <Tooltip content={<ChartTooltip format="euros" />} />
+          <Line
+            type="monotone"
+            dataKey="devis"
+            name="Devis émis"
+            hide={!visible.devis}
+            stroke={C_SLATE}
+            strokeWidth={2}
+            strokeDasharray="4 2"
+            dot={false}
+            animationDuration={450}
+          />
+          <Line
+            type="monotone"
+            dataKey="facture"
+            name="Facturé"
+            hide={!visible.facture}
+            stroke={C_BLUE}
+            strokeWidth={2.5}
+            dot={{ r: 3, fill: C_BLUE }}
+            activeDot={{ r: 5 }}
+            animationDuration={450}
+          />
+          <Line
+            type="monotone"
+            dataKey="encaisse"
+            name="Encaissé"
+            hide={!visible.encaisse}
+            stroke={C_GREEN}
+            strokeWidth={2.5}
+            dot={{ r: 3, fill: C_GREEN }}
+            activeDot={{ r: 5 }}
+            animationDuration={450}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
   );
 }
 

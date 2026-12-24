@@ -15,8 +15,8 @@ export default async function LoginPage() {
   const savedEmail = cookieStore.get("sda_remember_email")?.value ?? "";
 
   return (
-    <div className="flex min-h-screen flex-1 items-center justify-center bg-gradient-to-br from-brand-blue via-brand-blue-dark to-brand-navy px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen flex-1 items-center justify-center bg-brand-navy px-4 py-12">
+      <div className="w-full max-w-md rounded-xl border-t-4 border-brand-orange bg-white p-8 shadow-lg">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo className="items-center" />
           <p className="mt-4 text-sm text-slate-500">

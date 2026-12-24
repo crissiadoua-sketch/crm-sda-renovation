@@ -51,7 +51,7 @@ function WallpaperPanel({
         <button onClick={onClose} className="text-white/40 hover:text-white text-xs leading-none">✕</button>
       </div>
 
-      <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-white/30">Appliquer à</p>
+      <p className="mb-1 text-[10px] font-semibold text-white/45">Appliquer à</p>
       <div className="mb-3 flex flex-col gap-0.5">
         {WALLPAPER_PAGES.map(({ key, label, Icon }) => (
           <button
@@ -75,7 +75,7 @@ function WallpaperPanel({
 
       {/* Input à l'intérieur du label — déclenchement natif garanti */}
       <label
-        className={`flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand-orange px-3 py-2 text-xs font-semibold text-white transition hover:bg-brand-orange-dark ${uploading ? "pointer-events-none opacity-50" : ""}`}
+        className={`flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand-orange px-3 py-2 text-xs font-semibold text-brand-navy transition hover:bg-brand-orange-dark ${uploading ? "pointer-events-none opacity-50" : ""}`}
       >
         <input
           type="file"
@@ -93,7 +93,7 @@ function WallpaperPanel({
 
       {defined.length > 0 && (
         <div className="mt-3 border-t border-white/10 pt-2">
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-white/30">Fonds définis</p>
+          <p className="mb-1 text-[10px] font-semibold text-white/45">Fonds définis</p>
           {defined.map(({ key, label }) => (
             <div key={key} className="flex items-center justify-between py-0.5">
               <span className="truncate text-[11px] text-white/50">{label}</span>
@@ -183,7 +183,7 @@ function SidebarNav({
     <nav className="flex-1 overflow-y-auto px-3 py-4">
       {navGroups.map((group) => (
         <div key={group.label} className="mb-4">
-          <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-white/40">
+          <p className="px-3 pb-2 text-[11px] font-semibold text-white/45">
             {group.label}
           </p>
           <ul className="flex flex-col gap-0.5">
@@ -198,10 +198,10 @@ function SidebarNav({
                     href={item.href}
                     onClick={onNavigate}
                     aria-current={active ? "page" : undefined}
-                    className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
+                    className={`group relative flex items-center gap-3 rounded-lg border-l-2 px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
                       active
-                        ? "bg-white/12 text-white shadow-sm ring-1 ring-white/10"
-                        : "text-white/65 hover:translate-x-0.5 hover:bg-white/[0.07] hover:text-white"
+                        ? "border-brand-orange bg-white/10 text-white ring-1 ring-white/10"
+                        : "border-transparent text-white/70 hover:bg-white/[0.06] hover:text-white"
                     }`}
                   >
                     <Icon
@@ -209,18 +209,12 @@ function SidebarNav({
                     />
                     <span className="truncate flex-1">{item.label}</span>
                     {showUnread && (
-                      <span className="relative flex shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-60" />
-                        <span className="relative inline-flex items-center justify-center rounded-full bg-brand-orange px-1.5 py-0.5 text-[10px] font-bold leading-none text-white min-w-[18px]">
-                          {messagesNonLus! > 99 ? "99+" : messagesNonLus}
-                        </span>
+                      <span className="inline-flex min-w-[18px] shrink-0 items-center justify-center rounded-full bg-brand-orange px-1.5 py-0.5 text-[10px] font-semibold leading-none text-brand-navy">
+                        {messagesNonLus! > 99 ? "99+" : messagesNonLus}
                       </span>
                     )}
                     {!showUnread && showSmtpAlert && (
-                      <span className="relative flex h-2.5 w-2.5 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75" />
-                        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
-                      </span>
+                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-500" aria-label="Configuration SMTP requise" />
                     )}
                   </Link>
                 </li>
@@ -238,7 +232,7 @@ function UserFooter({ user }: { user: CurrentUser }) {
   return (
     <div className="border-t border-white/10 p-4">
       <div className="mb-3 flex items-center gap-3 rounded-xl bg-white/[0.06] p-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-blue to-brand-orange text-sm font-bold text-white shadow-inner">
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-orange text-sm font-semibold text-brand-navy">
           {user.name.trim().charAt(0).toUpperCase()}
         </div>
         <div className="min-w-0">
@@ -381,7 +375,7 @@ export function AppShell({
     <div className="flex min-h-screen">
 
       {/* Sidebar — desktop */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col bg-gradient-to-b from-brand-blue to-brand-navy print:hidden">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col border-r border-white/10 bg-brand-navy print:hidden">
         <div className="flex items-center px-6 py-6">
           <Link href="/">
             <Logo variant="light" size="md" />
@@ -399,7 +393,7 @@ export function AppShell({
             className="absolute inset-0 bg-black/40"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col bg-gradient-to-b from-brand-blue to-brand-navy">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-white/10 bg-brand-navy">
             <div className="flex items-center justify-between px-6 py-6">
               <Link href="/">
                 <Logo variant="light" size="md" />
@@ -427,7 +421,7 @@ export function AppShell({
 
       {/* Contenu principal */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-72 print:pl-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200/80 bg-white/90 px-4 shadow-[0_1px_8px_rgb(15_23_42/3%)] backdrop-blur-xl sm:px-6 print:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-6 print:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -445,7 +439,7 @@ export function AppShell({
         <main
           key={pathname}
           id="main-content"
-          className={`${isDevisPage ? "crm-no-motion" : "crm-page-enter"} min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-slate-50"}`}
+          className={`${isDevisPage ? "crm-no-motion" : "crm-page-enter"} min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8 print:bg-white print:p-0 ${bgBlobUrl ? "" : "bg-background"}`}
           style={bgBlobUrl ? {
             backgroundImage: `url("${bgBlobUrl}")`,
             backgroundSize: "cover",

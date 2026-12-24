@@ -14,8 +14,9 @@ export function Logo({
   if (variant === "light") {
     return (
       <div className={`flex flex-col ${className}`}>
-        <div className={`${textSize} font-extrabold leading-none tracking-tight bg-gradient-to-br from-brand-orange to-brand-orange-dark bg-clip-text text-transparent`}>
-          SDA
+        <div className={`${textSize} font-extrabold leading-none tracking-tight`}>
+          <span className="text-brand-orange">S</span>
+          <span className="text-white">DA</span>
         </div>
         <div className={`mt-1 text-xs font-semibold tracking-[0.35em] ${renovationColor}`}>
           RÉNOVATION

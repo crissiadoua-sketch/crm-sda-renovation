@@ -166,11 +166,7 @@ export function AlbaAylaChat() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         title="Alba-Ayla — Assistante IA"
-        className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-lg shadow-brand-navy/30 transition-all duration-200 ${
-          open
-            ? "bg-slate-700 hover:bg-slate-600"
-            : "bg-gradient-to-br from-brand-blue to-brand-navy hover:scale-105"
-        }`}
+        className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand-navy shadow-md transition-colors duration-150 hover:bg-brand-blue-dark"
       >
         {open ? (
           <X className="h-5 w-5 text-white" />
@@ -183,7 +179,7 @@ export function AlbaAylaChat() {
       {open && (
         <div className="fixed bottom-24 right-6 z-50 flex w-[370px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-300/50 max-h-[600px]">
           {/* Header */}
-          <div className="flex items-center gap-3 bg-gradient-to-r from-brand-blue-dark to-brand-navy px-4 py-3">
+          <div className="flex items-center gap-3 bg-brand-navy px-4 py-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10">
               <Sparkles className="h-4.5 w-4.5 text-white" />
             </div>
@@ -227,7 +223,7 @@ export function AlbaAylaChat() {
                 <div
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white ${
                     msg.role === "assistant"
-                      ? "bg-gradient-to-br from-brand-blue to-brand-navy"
+                      ? "bg-brand-navy"
                       : "bg-slate-400"
                   }`}
                 >

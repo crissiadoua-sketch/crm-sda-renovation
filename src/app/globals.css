@@ -10,6 +10,9 @@
   --color-brand-blue: #29abe2;
   --color-brand-blue-dark: #1b3f94;
   --color-brand-navy: #1e2f6e;
+  --crm-surface-muted: #f8fafc;
+  --crm-border: #dce3ed;
+  --crm-shadow: 0 1px 3px rgb(15 23 42 / 6%);
 }
 
 @theme inline {
@@ -37,8 +40,71 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(41 171 226 / 65%);
-  outline-offset: 3px;
+  outline: 2px solid rgb(41 171 226 / 75%);
+  outline-offset: 2px;
+}
+
+#main-content h1 {
+  color: var(--color-brand-navy);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  #main-content h1 {
+    font-size: 1.75rem;
+  }
+}
+
+#main-content :is(h2, h3, h4) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#main-content :is(section, article, a, div)[class*="rounded-"][class*="border"][class*="bg-white"]:not([class*="rounded-full"]) {
+  border-color: var(--crm-border);
+  border-radius: 0.75rem;
+}
+
+#main-content :is(section, article, a, div)[class*="shadow-"]:not([class*="shadow-inner"]):not([class*="shadow-none"]) {
+  box-shadow: var(--crm-shadow);
+}
+
+#main-content :is(input, select, textarea)[class*="border"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  border-color: #cbd5e1;
+  border-radius: 0.5rem;
+}
+
+#main-content :is(input, select, textarea)[class*="border"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus {
+  border-color: var(--color-brand-blue);
+  box-shadow: 0 0 0 3px rgb(41 171 226 / 16%);
+  outline: none;
+}
+
+#main-content table thead th {
+  background-color: var(--crm-surface-muted);
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#main-content [class*="bg-gradient-to-r"][class*="from-brand-orange"] {
+  background-image: none;
+  background-color: var(--color-brand-orange);
+  color: var(--color-brand-navy);
+}
+
+#main-content :is(button, a)[class~="bg-brand-orange"][class~="text-white"] {
+  color: var(--color-brand-navy);
+}
+
+#main-content button:not([class*="rounded-full"]),
+#main-content a[role="button"]:not([class*="rounded-full"]) {
+  border-radius: 0.5rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {

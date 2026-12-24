@@ -25,15 +25,15 @@ const TYPE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = 
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  client: "bg-blue-100 text-blue-700",
-  fournisseur: "bg-cyan-100 text-cyan-700",
-  "sous-traitant": "bg-indigo-100 text-indigo-700",
-  chantier: "bg-orange-100 text-orange-700",
-  devis: "bg-purple-100 text-purple-700",
-  facture: "bg-green-100 text-green-700",
-  "bon-commande": "bg-amber-100 text-amber-700",
-  "ordre-mission": "bg-rose-100 text-rose-700",
-  ouvrage: "bg-slate-100 text-slate-600",
+  client: "bg-brand-blue/10 text-brand-blue-dark",
+  fournisseur: "bg-brand-blue/10 text-brand-blue-dark",
+  "sous-traitant": "bg-brand-blue/10 text-brand-blue-dark",
+  chantier: "bg-brand-blue/10 text-brand-blue-dark",
+  devis: "bg-brand-blue/10 text-brand-blue-dark",
+  facture: "bg-brand-blue/10 text-brand-blue-dark",
+  "bon-commande": "bg-brand-blue/10 text-brand-blue-dark",
+  "ordre-mission": "bg-brand-blue/10 text-brand-blue-dark",
+  ouvrage: "bg-brand-blue/10 text-brand-blue-dark",
 };
 
 export function GlobalSearch() {
@@ -116,7 +116,7 @@ export function GlobalSearch() {
     <div ref={containerRef} className="relative flex-1 max-w-xl">
       {/* Champ de recherche */}
       <div
-        className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-500 cursor-text transition hover:border-slate-300 hover:bg-white focus-within:border-brand-blue focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-blue/10"
+        className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-500 cursor-text transition-colors hover:border-brand-blue/50 focus-within:border-brand-blue focus-within:ring-2 focus-within:ring-brand-blue/15"
         onClick={() => { setOpen(true); inputRef.current?.focus(); }}
       >
         {loading ? (
@@ -182,7 +182,7 @@ export function GlobalSearch() {
                             <span className="truncate text-xs text-slate-500">{r.sublabel}</span>
                           )}
                         </span>
-                        <span className={`ml-auto shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${colorClass}`}>
+                        <span className={`ml-auto shrink-0 rounded-md px-2 py-0.5 text-[10px] font-medium normal-case tracking-normal ${colorClass}`}>
                           {r.badge}
                         </span>
                       </button>

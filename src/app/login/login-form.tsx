@@ -133,7 +133,7 @@ export function LoginForm({ defaultEmail = "" }: { defaultEmail?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 rounded-lg bg-gradient-to-r from-brand-blue to-brand-blue-dark px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-60"
+        className="mt-2 rounded-lg bg-brand-orange px-4 py-2.5 text-sm font-medium text-brand-navy shadow-sm transition-colors hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 disabled:opacity-60"
       >
         {pending ? "Connexion…" : "Se connecter"}
       </button>

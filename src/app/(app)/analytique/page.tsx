@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatEuros } from "@/lib/format";
 import {
@@ -68,7 +69,8 @@ export default async function AnalytiquePage() {
   ]);
 
   // ─── 1. CA mensuel ────────────────────────────────────────────────────────
-  const caMensuel: CaMensuelData[] = MOIS.map((mois, i) => {
+  const moisDisponibles = MOIS.slice(0, now.getMonth() + 1);
+  const caMensuel: CaMensuelData[] = moisDisponibles.map((mois, i) => {
     const facturesM = factures.filter((f) => new Date(f.dateEmission).getMonth() === i);
     const paiementsM = paiements.filter((p) => new Date(p.date).getMonth() === i);
     const devisM = devis.filter((d) => new Date(d.dateCreation).getMonth() === i);
@@ -125,7 +127,7 @@ export default async function AnalytiquePage() {
     .map(([corpsEtat, valeur]) => ({ corpsEtat, valeur: Math.round(valeur) }));
 
   // ─── 6. Dépenses mensuelles par catégorie ────────────────────────────────
-  const depensesMensuelles: DepenseMensuelleData[] = MOIS.map((mois, i) => {
+  const depensesMensuelles: DepenseMensuelleData[] = moisDisponibles.map((mois, i) => {
     const depM = depenses.filter((d) => new Date(d.date).getMonth() === i);
     return {
       mois,
@@ -144,24 +146,46 @@ export default async function AnalytiquePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Bandeau KPIs annuels */}
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold text-brand-blue-dark">Pilotage · {y}</p>
+          <h1 className="mt-1">Analyse d’activité</h1>
+          <p className="mt-2 text-sm text-slate-500">Chiffre d’affaires, encaissements et dépenses</p>
+        </div>
+        <Link
+          href="/finances"
+          className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-brand-navy transition-colors hover:border-brand-blue/50 hover:bg-slate-50"
+        >
+          Vue finances <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </header>
+
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
-          { label: `CA facturé ${y}`, value: formatEuros(totalFacture), color: "text-brand-blue" },
-          { label: "Encaissé", value: formatEuros(totalEncaisse), color: "text-emerald-600" },
-          { label: "Dépenses", value: formatEuros(totalDepenses), color: "text-red-600" },
+          { label: `CA facturé ${y}`, value: formatEuros(totalFacture), color: "text-white", featured: true },
+          { label: "Encaissé", value: formatEuros(totalEncaisse), color: "text-brand-blue-dark" },
+          { label: "Dépenses", value: formatEuros(totalDepenses), color: "text-red-700" },
           { label: "Taux de conversion devis", value: `${txConversion} %`, color: "text-brand-orange-dark" },
         ].map((kpi) => (
-          <div key={kpi.label} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{kpi.label}</p>
-            <p className={`mt-2 text-2xl font-bold ${kpi.color}`}>{kpi.value}</p>
+          <div
+            key={kpi.label}
+            className={`rounded-xl border p-5 shadow-sm ${
+              kpi.featured
+                ? "border-brand-navy bg-brand-navy"
+                : "border-slate-200 bg-white"
+            }`}
+          >
+            <p className={`text-sm font-medium ${kpi.featured ? "text-white/70" : "text-slate-500"}`}>
+              {kpi.label}
+            </p>
+            <p className={`mt-2 text-2xl font-semibold tabular-nums ${kpi.color}`}>{kpi.value}</p>
           </div>
         ))}
       </div>
 
       {/* 1. Évolution CA mensuelle */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-1 font-semibold text-brand-navy">Évolution du chiffre d'affaires {y}</h3>
+        <h3 className="mb-1 font-semibold text-brand-navy">Évolution du chiffre d’affaires {y}</h3>
         <p className="mb-4 text-xs text-slate-400">Devis émis / Facturé / Encaissé — vue mensuelle</p>
         <CaMensuelChart data={caMensuel} />
       </div>
@@ -197,7 +221,7 @@ export default async function AnalytiquePage() {
         {/* 5. Radar stock par corps d'état */}
         {radarData.length > 0 && (
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-1 font-semibold text-brand-navy">Valeur du stock par corps d'état</h3>
+            <h3 className="mb-1 font-semibold text-brand-navy">Valeur du stock par corps d’état</h3>
             <p className="mb-4 text-xs text-slate-400">En euros HT — top {radarData.length} corps</p>
             <RadarCorpsChart data={radarData} />
           </div>

@@ -494,10 +494,35 @@ export function GanttClient({
 
   const timelineWidth = totalDays * pixelsPerDay;
   const dayHeaders = Array.from({ length: totalDays }, (_, i) => addDays(rangeStart, i));
-  // Un jour par étiquette dès qu'il y a la place pour un nombre à 2 chiffres (vue Semaine/Mois) —
-  // ne regrouper plusieurs jours sous une seule étiquette que sur les vues très dézoomées, pour ne
-  // pas donner l'impression que des jours « disparaissent » du planning.
-  const labelStepDays = pixelsPerDay >= 16 ? 1 : Math.max(1, Math.ceil(32 / pixelsPerDay));
+  const labelStepDays = pixelsPerDay >= 16 ? 1 : Math.ceil(40 / pixelsPerDay);
+  const monthHeaders: { key: string; label: string; title: string; left: number; width: number }[] = [];
+
+  dayHeaders.forEach((day, index) => {
+    const key = format(day, "yyyy-MM");
+    const currentMonth = monthHeaders[monthHeaders.length - 1];
+    if (currentMonth?.key === key) {
+      currentMonth.width += pixelsPerDay;
+      return;
+    }
+
+    monthHeaders.push({
+      key,
+      label: "",
+      title: format(day, "MMMM yyyy", { locale: fr }),
+      left: index * pixelsPerDay,
+      width: pixelsPerDay,
+    });
+  });
+  monthHeaders.forEach((month) => {
+    month.label =
+      month.width >= 112
+        ? month.title
+        : format(dayHeaders[Math.round(month.left / pixelsPerDay)], "MMM yy", { locale: fr });
+  });
+
+  const todayOffset = differenceInCalendarDays(new Date(), rangeStart);
+  const todayX = todayOffset * pixelsPerDay + pixelsPerDay / 2;
+  const todayIsVisible = todayOffset >= 0 && todayOffset < totalDays;
 
   return (
     <form
@@ -848,22 +873,53 @@ export function GanttClient({
 
           {/* Timeline */}
           <div className="relative" style={{ width: timelineWidth }}>
-            {/* En-tête jours */}
-            <div className="relative border-b border-slate-100 bg-slate-50" style={{ height: ROW_HEIGHT }}>
+            {/* En-tête mois et jours */}
+            <div className="relative border-b border-slate-200 bg-white" style={{ height: ROW_HEIGHT }}>
+              <div className="absolute inset-x-0 top-0 h-6 border-b border-slate-200 bg-slate-50">
+                {monthHeaders.map((month) => (
+                  <div
+                    key={month.key}
+                    title={month.title}
+                    className="absolute inset-y-0 flex items-center overflow-hidden border-r border-slate-200 px-2 text-[11px] font-semibold capitalize text-slate-600"
+                    style={{ left: month.left, width: month.width }}
+                  >
+                    <span className="truncate">{month.label}</span>
+                  </div>
+                ))}
+              </div>
               {dayHeaders.map((d, i) => (
                 i % labelStepDays === 0 && (
                   <div
                     key={i}
-                    className={`absolute top-0 flex h-full flex-col items-center justify-center border-r text-[10px] ${
-                      d.getDay() === 0 || d.getDay() === 6 ? "bg-slate-100 text-slate-400 border-slate-200" : "text-slate-500 border-slate-100"
+                    title={format(d, "EEEE d MMMM yyyy", { locale: fr })}
+                    className={`absolute bottom-0 flex h-[50px] flex-col items-center justify-center border-r text-[11px] ${
+                      d.getDay() === 0 || d.getDay() === 6
+                        ? "bg-slate-100 text-slate-500 border-slate-200"
+                        : "text-slate-600 border-slate-100"
                     }`}
-                    style={{ left: i * pixelsPerDay, width: labelStepDays * pixelsPerDay }}
+                    style={{
+                      left: i * pixelsPerDay,
+                      width: Math.min(labelStepDays, totalDays - i) * pixelsPerDay,
+                      ...(i <= todayOffset && todayOffset < i + labelStepDays
+                        ? { backgroundColor: "#fff3e0", color: "#9a3412" }
+                        : {}),
+                    }}
                   >
-                    {pixelsPerDay >= 18 && <span>{format(d, "EEEEE", { locale: fr })}</span>}
-                    <span className="font-semibold">{pixelsPerDay >= 12 ? format(d, "d/MM") : format(d, "d MMM", { locale: fr })}</span>
+                    {pixelsPerDay >= 16 && <span className="text-[10px] uppercase">{format(d, "EEE", { locale: fr })}</span>}
+                    <span className="font-semibold tabular-nums">{format(d, "d")}</span>
                   </div>
                 )
               ))}
+              {todayIsVisible && (
+                <div
+                  title="Aujourd’hui"
+                  aria-label="Aujourd’hui"
+                  className="pointer-events-none absolute bottom-0 top-0 z-20 border-l-2 border-[#F7941E]"
+                  style={{ left: todayX }}
+                >
+                  <span className="absolute left-[-5px] top-[20px] h-2 w-2 rounded-full bg-[#F7941E] ring-2 ring-white" />
+                </div>
+              )}
             </div>
 
             {/* Lignes de fond + barres */}
@@ -878,6 +934,16 @@ export function GanttClient({
                   />
                 )
               ))}
+
+              {dayHeaders.map((d, i) =>
+                d.getDay() === 1 && (
+                  <div
+                    key={`week-${i}`}
+                    className="pointer-events-none absolute bottom-0 top-0 z-[1] border-l border-dashed border-slate-300"
+                    style={{ left: i * pixelsPerDay }}
+                  />
+                ),
+              )}
 
               {/* Flèches de dépendance */}
               <svg className="absolute inset-0 pointer-events-none" width={timelineWidth} height={rows.length * ROW_HEIGHT}>
@@ -1007,6 +1073,15 @@ export function GanttClient({
                   </div>
                 );
               })}
+
+              {todayIsVisible && (
+                <div
+                  title="Aujourd’hui"
+                  aria-label="Aujourd’hui"
+                  className="pointer-events-none absolute bottom-0 top-0 z-20 border-l-2 border-[#F7941E]"
+                  style={{ left: todayX }}
+                />
+              )}
             </div>
           </div>
         </div>

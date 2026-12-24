@@ -96,7 +96,9 @@ export function EnvoyerEmailModal({
               <div className="px-5 py-4 flex-1 overflow-y-auto">
                 <div className="flex flex-col items-center gap-3 py-6 text-center">
                   <CheckCircle className="h-12 w-12 text-emerald-500" />
-                  <p className="font-semibold text-emerald-700">Email envoyé avec succès !</p>
+                  <p className="font-semibold text-emerald-700" role="status" aria-live="polite">
+                    Email envoyé
+                  </p>
                   <p className="text-sm text-slate-500">
                     Le {documentLabel} a été transmis à l&apos;adresse indiquée.
                   </p>

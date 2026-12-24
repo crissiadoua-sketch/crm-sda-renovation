@@ -12,7 +12,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 export const buttonBaseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/70 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/70 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60";
 
 export function buttonClasses(variant: ButtonVariant = "primary", className = "") {
   return `${buttonBaseClasses} ${variantClasses[variant]} ${className}`;

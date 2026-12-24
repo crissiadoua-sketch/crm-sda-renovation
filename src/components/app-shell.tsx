@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, LogOut, ImageIcon, Loader2, LayoutDashboard, Search, Cloud, MessageSquare } from "lucide-react";
+import { Menu, X, LogOut, ImageIcon, Loader2, LayoutDashboard, Search, Cloud, MessageSquare, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { filterNavGroups, type NavGroup } from "@/lib/nav";
 import { logout } from "@/lib/actions/auth";
@@ -172,57 +172,92 @@ function SidebarNav({
   onNavigate,
   smtpConfigured,
   messagesNonLus,
+  idPrefix,
 }: {
   pathname: string;
   navGroups: NavGroup[];
   onNavigate?: () => void;
   smtpConfigured?: boolean;
   messagesNonLus?: number;
+  idPrefix: "desktop" | "mobile";
 }) {
+  const activeGroup = navGroups.find((group) =>
+    group.items.some((item) => isActive(pathname, item.href)),
+  );
+  const [openGroup, setOpenGroup] = useState<string | null>(
+    () => activeGroup?.label ?? navGroups[0]?.label ?? null,
+  );
+
   return (
     <nav className="flex-1 overflow-y-auto px-3 py-4">
-      {navGroups.map((group) => (
-        <div key={group.label} className="mb-4">
-          <p className="px-3 pb-2 text-[11px] font-semibold text-white/45">
-            {group.label}
-          </p>
-          <ul className="flex flex-col gap-0.5">
-            {group.items.map((item) => {
-              const active = isActive(pathname, item.href);
-              const Icon = item.icon;
-              const showSmtpAlert = item.href === "/messagerie" && smtpConfigured === false;
-              const showUnread = item.href === "/messagerie" && !!messagesNonLus && messagesNonLus > 0;
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={onNavigate}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative flex items-center gap-3 rounded-lg border-l-2 px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
-                      active
-                        ? "border-brand-orange bg-white/10 text-white ring-1 ring-white/10"
-                        : "border-transparent text-white/70 hover:bg-white/[0.06] hover:text-white"
-                    }`}
-                  >
-                    <Icon
-                      className={`h-[18px] w-[18px] shrink-0 transition-colors ${active ? "text-brand-orange" : "text-white/50 group-hover:text-white/90"}`}
-                    />
-                    <span className="truncate flex-1">{item.label}</span>
-                    {showUnread && (
-                      <span className="inline-flex min-w-[18px] shrink-0 items-center justify-center rounded-full bg-brand-orange px-1.5 py-0.5 text-[10px] font-semibold leading-none text-brand-navy">
-                        {messagesNonLus! > 99 ? "99+" : messagesNonLus}
-                      </span>
-                    )}
-                    {!showUnread && showSmtpAlert && (
-                      <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-500" aria-label="Configuration SMTP requise" />
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
+      {navGroups.map((group, groupIndex) => {
+        const expanded = openGroup === group.label;
+        const groupId = `${idPrefix}-sidebar-nav-group-${groupIndex}`;
+
+        return (
+          <div key={group.label} className="mb-4">
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={groupId}
+              onClick={() => setOpenGroup(expanded ? null : group.label)}
+              className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-3 text-left text-xs font-semibold transition-colors ${
+                expanded ? "text-white/85" : "text-white/55 hover:text-white/80"
+              }`}
+            >
+              <span>{group.label}</span>
+              <ChevronDown
+                className={`h-4 w-4 shrink-0 transition-transform duration-150 ${
+                  expanded ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            <ul
+              id={groupId}
+              className={`mt-1 flex flex-col gap-0.5 ${expanded ? "" : "hidden"}`}
+              hidden={!expanded}
+            >
+              {group.items.map((item) => {
+                const active = isActive(pathname, item.href);
+                const Icon = item.icon;
+                const showSmtpAlert = item.href === "/messagerie" && smtpConfigured === false;
+                const showUnread = item.href === "/messagerie" && !!messagesNonLus && messagesNonLus > 0;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        setOpenGroup(group.label);
+                        onNavigate?.();
+                      }}
+                      aria-current={active ? "page" : undefined}
+                      className={`group relative flex min-h-11 items-center gap-3 rounded-lg border-l-2 px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+                        active
+                          ? "border-brand-orange bg-white/10 text-white ring-1 ring-white/10"
+                          : "border-transparent text-white/70 hover:bg-white/[0.06] hover:text-white"
+                      }`}
+                    >
+                      <Icon
+                        className={`h-[18px] w-[18px] shrink-0 transition-colors ${active ? "text-brand-orange" : "text-white/50 group-hover:text-white/90"}`}
+                      />
+                      <span className="truncate flex-1">{item.label}</span>
+                      {showUnread && (
+                        <span className="inline-flex min-w-[18px] shrink-0 items-center justify-center rounded-full bg-brand-orange px-1.5 py-0.5 text-[10px] font-semibold leading-none text-brand-navy">
+                          {messagesNonLus! > 99 ? "99+" : messagesNonLus}
+                        </span>
+                      )}
+                      {!showUnread && showSmtpAlert && (
+                        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-red-500" aria-label="Configuration SMTP requise" />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
     </nav>
   );
 }
@@ -375,13 +410,13 @@ export function AppShell({
     <div className="flex min-h-screen">
 
       {/* Sidebar — desktop */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col border-r border-white/10 bg-brand-navy print:hidden">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:flex lg:w-72 lg:flex-col border-r border-white/10 bg-gradient-to-b from-brand-blue to-brand-navy print:hidden">
         <div className="flex items-center px-6 py-6">
           <Link href="/">
             <Logo variant="light" size="md" />
           </Link>
         </div>
-        <SidebarNav pathname={pathname} navGroups={navGroups} smtpConfigured={smtpConfigured} messagesNonLus={messagesNonLus} />
+        <SidebarNav key={pathname} idPrefix="desktop" pathname={pathname} navGroups={navGroups} smtpConfigured={smtpConfigured} messagesNonLus={messagesNonLus} />
         <UserFooter user={user} />
         <WallpaperControls {...wallpaperControlsProps} />
       </aside>
@@ -393,7 +428,7 @@ export function AppShell({
             className="absolute inset-0 bg-black/40"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-white/10 bg-brand-navy">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-white/10 bg-gradient-to-b from-brand-blue to-brand-navy">
             <div className="flex items-center justify-between px-6 py-6">
               <Link href="/">
                 <Logo variant="light" size="md" />
@@ -407,6 +442,8 @@ export function AppShell({
               </button>
             </div>
             <SidebarNav
+              key={pathname}
+              idPrefix="mobile"
               pathname={pathname}
               navGroups={navGroups}
               onNavigate={() => setMobileOpen(false)}

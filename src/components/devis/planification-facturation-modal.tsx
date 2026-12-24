@@ -421,18 +421,26 @@ export function PlanificationFacturationModal({
                   {totalCumuléFinal.toFixed(1)} % — {formatEuros(totalHT * totalCumuléFinal / 100)} HT
                 </span>
               </div>
-              <div className="relative h-4 w-full overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="relative h-4 w-full overflow-hidden rounded-full bg-slate-100"
+                role="progressbar"
+                aria-label="Avancement du plan de facturation"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.max(0, Math.min(100, totalCumuléFinal))}
+                aria-valuetext={`Planifié à ${totalCumuléFinal.toFixed(1)} %`}
+              >
                 {/* Déjà facturé */}
                 {déjàFacturéPct > 0 && (
                   <div
-                    className="absolute inset-y-0 left-0 bg-green-400 opacity-70"
+                    className="absolute inset-y-0 left-0 bg-green-400 opacity-70 transition-[width] duration-300 ease-out"
                     style={{ width: `${Math.min(100, déjàFacturéPct)}%` }}
                     title={`Déjà facturé : ${déjàFacturéPct.toFixed(1)}%`}
                   />
                 )}
                 {/* Nouvelles tranches */}
                 <div
-                  className={`absolute inset-y-0 rounded-full transition-all ${
+                  className={`absolute inset-y-0 rounded-full transition-[left,width] duration-300 ease-out ${
                     dépassement ? "bg-red-500" : "bg-brand-blue"
                   }`}
                   style={{

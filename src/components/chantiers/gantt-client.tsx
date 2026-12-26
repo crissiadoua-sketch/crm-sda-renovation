@@ -183,6 +183,15 @@ const VUE_PIXELS_PER_DAY: Record<VueGantt, number> = {
   DOUZE_MOIS: 2,
 };
 
+const VUE_DUREE_MINIMALE_JOURS: Record<VueGantt, number> = {
+  SEMAINE: 7,
+  MOIS: 30,
+  TROIS_MOIS: 90,
+  SIX_MOIS: 180,
+  NEUF_MOIS: 270,
+  DOUZE_MOIS: 365,
+};
+
 export function GanttClient({
   chantierId,
   chantierDateDebut,
@@ -336,8 +345,8 @@ export function GanttClient({
     const max = new Date(Math.max(...dates.map((d) => d.getTime())));
     const start = addDays(min, -2);
     const days = differenceInCalendarDays(addDays(max, 3), start);
-    return { rangeStart: start, totalDays: Math.max(14, days) };
-  }, [scheduled, reperes, anchorDate]);
+    return { rangeStart: start, totalDays: Math.max(VUE_DUREE_MINIMALE_JOURS[vue], days) };
+  }, [scheduled, reperes, anchorDate, vue]);
 
   function dateToX(date: Date) {
     return differenceInCalendarDays(date, rangeStart) * pixelsPerDay;
